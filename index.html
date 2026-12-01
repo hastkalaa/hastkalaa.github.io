@@ -2,916 +2,2437 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>Hastkalaa — Handmade Crochet Store</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hastkalaa — Handcrafted Crochet Boutique (@_hast.kalaa_)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FBF7F2',
+            sand: '#F3ECE2',
+            terracotta: '#7A342B',
+            terracottaHover: '#612720',
+            blush: '#F4DFD8',
+            espresso: '#1E1916',
+            cocoa: '#685951',
+            borderWarm: '#E5DDD3'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
   <style>
-    :root {
-      --bg: #fdf8f5;
-      --card: #ffffff;
-      --primary: #b85d43;
-      --primary-dark: #94442e;
-      --accent: #f3e3da;
-      --text: #2b211e;
-      --muted: #6e5d58;
-      --border: #eadad2;
-      --success: #25d366;
+    /* Custom scrollbar and utility classes */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #FBF7F2; }
+    ::-webkit-scrollbar-thumb { background: #D5C7B8; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #7A342B; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Mindori-inspired gentle sway animation for tilted hero cards */
+    @keyframes swayLeft {
+      0%, 100% { transform: rotate(-3.5deg) translateY(0px); }
+      50% { transform: rotate(-1.5deg) translateY(-6px); }
+    }
+    @keyframes swayRight {
+      0%, 100% { transform: rotate(3.5deg) translateY(0px); }
+      50% { transform: rotate(1.5deg) translateY(-6px); }
+    }
+    .sway-card-left {
+      animation: swayLeft 4.8s ease-in-out infinite;
+    }
+    .sway-card-right {
+      animation: swayRight 5.2s ease-in-out infinite;
+    }
+    .sway-card-left:hover,
+    .sway-card-right:hover {
+      animation-play-state: paused;
+      transform: rotate(0deg) scale(1.03);
+      transition: transform 0.25s ease;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
+    /* Continuous dark marquee ticker bar */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
     }
-
-    html {
-      width: 100%;
-      overflow-x: hidden;
-      -webkit-text-size-adjust: 100%;
-      text-size-adjust: 100%;
-    }
-
-    body {
-      width: 100%;
-      min-height: 100vh;
-      overflow-x: hidden;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.45;
-      padding-bottom: 84px;
-    }
-
-    /* Top Offer Strip */
-    .top-bar {
-      background: var(--primary);
-      color: #fff;
-      text-align: center;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 7px 12px;
-      letter-spacing: 0.2px;
-    }
-
-    /* Header */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(253, 248, 245, 0.96);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
+    .animate-marquee {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      width: max-content;
+      animation: marqueeScroll 28s linear infinite;
+    }
+    .animate-marquee:hover {
+      animation-play-state: paused;
     }
 
-    .brand h1 {
-      font-size: 21px;
-      font-weight: 800;
-      color: var(--primary);
-      letter-spacing: -0.3px;
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
-
-    .brand p {
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .cart-btn {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      border-radius: 999px;
-      padding: 8px 14px;
-      font-size: 13px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-    }
-
-    .cart-count {
-      background: #fff;
-      color: var(--primary);
-      border-radius: 999px;
-      padding: 1px 7px;
-      font-size: 12px;
-      font-weight: 800;
-    }
-
-    /* Hero */
-    .hero {
-      padding: 18px 16px 12px;
-      text-align: center;
-      background: linear-gradient(180deg, #f9ede6 0%, var(--bg) 100%);
-    }
-
-    .hero h2 {
-      font-size: 20px;
-      font-weight: 800;
-      margin-bottom: 6px;
-      color: var(--text);
-    }
-
-    .hero p {
-      font-size: 13px;
-      color: var(--muted);
-      max-width: 520px;
-      margin: 0 auto 12px;
-    }
-
-    .badges {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    .badge {
-      background: #fff;
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-size: 11px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
-    /* Search & Category Filter */
-    .controls {
-      padding: 10px 16px;
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-
-    .search-input {
-      width: 100%;
-      padding: 10px 14px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      font-size: 16px; /* Prevents iOS auto-zoom on input focus */
-      background: #fff;
-      color: var(--text);
-      margin-bottom: 10px;
-      outline: none;
-    }
-
-    .tabs {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      scrollbar-width: none;
-    }
-
-    .tabs::-webkit-scrollbar {
-      display: none;
-    }
-
-    .tab-btn {
-      flex: 0 0 auto;
-      background: #fff;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 6px 13px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .tab-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    /* Product Grid - Mobile First 2 Columns */
-    .container {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 6px 12px 24px;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    @media (min-width: 768px) {
-      .grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 16px;
-      }
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: 0 2px 8px rgba(43, 33, 30, 0.04);
-    }
-
-    .thumb {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      background: var(--accent);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 46px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .tag {
-      position: absolute;
-      top: 7px;
-      left: 7px;
-      background: rgba(255, 255, 255, 0.92);
-      color: var(--primary);
-      font-size: 10px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 6px;
-    }
-
-    .card-body {
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      flex: 1;
-    }
-
-    .card-title {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--text);
-      line-height: 1.3;
-    }
-
-    .card-desc {
-      font-size: 11px;
-      color: var(--muted);
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .color-select, .custom-note {
-      width: 100%;
-      padding: 6px 8px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 16px; /* Prevents iOS Safari zoom */
-      background: #fff;
-      color: var(--text);
-    }
-
-    .card-footer {
-      margin-top: auto;
-      padding-top: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
-    .price {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--primary);
-    }
-
-    .add-btn {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      padding: 7px 10px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .add-btn:active {
-      background: var(--primary-dark);
-    }
-
-    /* Footer & Admin Trigger */
-    footer {
-      text-align: center;
-      padding: 20px 16px;
-      border-top: 1px solid var(--border);
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .admin-trigger {
-      margin-top: 10px;
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 12px;
-      cursor: pointer;
-    }
-
-    /* Bottom Sticky Cart Bar on Mobile */
-    .sticky-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: #2b211e;
-      color: #fff;
-      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      z-index: 60;
-      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.15);
-    }
-
-    .sticky-bar.show {
-      display: flex;
-    }
-
-    .sticky-bar button {
-      background: var(--success);
-      color: #fff;
-      border: none;
-      padding: 9px 16px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.55);
-      z-index: 100;
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    @media (min-width: 640px) {
-      .modal-backdrop {
-        align-items: center;
-        padding: 16px;
-      }
-    }
-
-    .modal {
-      background: #fff;
-      width: 100%;
-      max-width: 480px;
-      max-height: 90vh;
-      overflow-y: auto;
-      border-radius: 20px 20px 0 0;
-      padding: 18px 16px calc(22px + env(safe-area-inset-bottom));
-    }
-
-    @media (min-width: 640px) {
-      .modal {
-        border-radius: 18px;
-        padding: 20px;
-      }
-    }
-
-    .modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 12px;
-    }
-
-    .close-btn {
-      background: var(--accent);
-      border: none;
-      width: 30px;
-      height: 30px;
-      border-radius: 999px;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .cart-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 13px;
-    }
-
-    .qty-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .qty-btn {
-      width: 26px;
-      height: 26px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .form-group {
-      margin-top: 10px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 4px;
-      color: var(--text);
-    }
-
-    .form-group input, .form-group select, .form-group textarea {
-      width: 100%;
-      padding: 9px 11px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 16px;
-      font-family: inherit;
-    }
-
-    .summary-box {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      margin-top: 12px;
-      font-size: 13px;
-    }
-
-    .summary-row {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 5px;
-    }
-
-    .summary-total {
-      display: flex;
-      justify-content: space-between;
-      font-weight: 800;
-      font-size: 15px;
-      border-top: 1px dashed var(--border);
-      padding-top: 8px;
-      margin-top: 6px;
-      color: var(--primary);
-    }
-
-    .qr-box {
-      text-align: center;
-      background: #fff;
-      border: 1px dashed var(--primary);
-      border-radius: 12px;
-      padding: 12px;
-      margin-top: 12px;
-    }
-
-    .qr-box img {
-      width: 160px;
-      height: 160px;
-      margin: 6px auto;
-      display: block;
-    }
-
-    .wa-btn {
-      width: 100%;
-      margin-top: 14px;
-      background: var(--success);
-      color: #fff;
-      border: none;
-      border-radius: 12px;
-      padding: 13px;
-      font-size: 15px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .toast {
-      position: fixed;
-      top: 68px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #2b211e;
-      color: #fff;
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 600;
-      z-index: 200;
-      display: none;
-      white-space: nowrap;
+    .animate-fadeIn {
+      animation: fadeIn 0.22s ease-out forwards;
     }
   </style>
 </head>
-<body>
+<body class="bg-cream text-espresso font-sans antialiased selection:bg-terracotta selection:text-white">
 
-  <div class="top-bar">✨ Free Shipping on orders above ₹999 | Custom Colours Available ✨</div>
+  <!-- =========================================================
+       TOP ANNOUNCEMENT BAR (#7A342B)
+       ========================================================= -->
+  <div class="bg-terracotta text-white text-[11px] sm:text-xs font-semibold py-2 px-3 text-center tracking-wide">
+    ✨ Handmade in Small Batches • Free Shipping on Orders Above <span id="topFreeThreshold">₹999</span> ✨
+  </div>
 
-  <header>
-    <div class="brand">
-      <h1>Hastkalaa</h1>
-      <p>Handcrafted Crochet • @_hast.kalaa_</p>
-    </div>
-    <div class="header-actions">
-      <button class="cart-btn" onclick="openCart()">
-        🛒 Cart <span class="cart-count" id="headerCount">0</span>
-      </button>
+  <!-- =========================================================
+       STICKY HEADER
+       ========================================================= -->
+  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-borderWarm shadow-2xs">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5">
+      <div class="flex items-center justify-between gap-2 sm:gap-4">
+        <!-- Brand Logo & Name -->
+        <a href="#" onclick="resetFilters(); return false;" class="flex items-center gap-2.5 shrink-0 group">
+          <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl overflow-hidden border-2 border-terracotta/30 shadow-xs bg-white shrink-0">
+            <img
+              src="https://i.ibb.co/274XSHVj/IMG-20261014-WA0015.jpg"
+              alt="Hastkalaa Logo"
+              onerror="this.src='https://placehold.co/100x100/FBF7F2/7A342B?text=H'"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            />
+          </div>
+          <div>
+            <h1 class="font-serif text-2xl sm:text-3xl font-bold leading-none text-espresso tracking-tight">
+              Hastkalaa
+            </h1>
+            <p class="text-[11px] font-semibold text-terracotta tracking-wide mt-0.5">@_hast.kalaa_</p>
+          </div>
+        </a>
+
+        <!-- Desktop Search Input -->
+        <div class="hidden md:block flex-1 max-w-md mx-4">
+          <div class="relative">
+            <input
+              type="text"
+              id="desktopSearch"
+              oninput="handleSearch(this.value)"
+              placeholder="Search crochet clips, charms, plushies..."
+              class="w-full pl-9 pr-4 py-2 rounded-full bg-white border border-borderWarm text-sm text-espresso placeholder-cocoa/60 focus:outline-none focus:border-terracotta transition"
+            />
+            <svg class="w-4 h-4 text-cocoa absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Action Buttons: Track Order, Owner Admin & Cart -->
+        <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          <button
+            type="button"
+            onclick="openTrackModal()"
+            class="flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl bg-white hover:bg-sand border border-borderWarm text-xs sm:text-sm font-semibold text-espresso transition cursor-pointer"
+          >
+            <svg class="w-4 h-4 text-terracotta shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M9 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM19 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z"></path>
+              <path d="M13 16V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1m8-1a1 1 0 0 1-1 1H9m4-1V8a1 1 0 0 1 1-1h2.586a1 1 0 0 1 .707.293l3.414 3.414a1 1 0 0 1 .293.707V16a1 1 0 0 1-1 1h-1m-6-1a1 1 0 0 0 1 1h1"></path>
+            </svg>
+            <span>Track</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="openOwnerAuthModal()"
+            title="Owner Admin Panel"
+            class="flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl bg-espresso hover:bg-espresso/90 text-white text-xs sm:text-sm font-semibold transition cursor-pointer"
+          >
+            <svg class="w-3.5 h-3.5 text-amber-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <span>Owner</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="openCartDrawer()"
+            class="relative flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl bg-terracotta hover:bg-terracottaHover text-white text-xs sm:text-sm font-semibold transition shadow-xs cursor-pointer"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+              <path d="M3 6h18"></path>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+            <span class="hidden sm:inline">Basket</span>
+            <span
+              id="headerCartBadge"
+              class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-white text-terracotta text-xs font-bold"
+            >0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Search Bar -->
+      <div class="mt-2.5 md:hidden">
+        <div class="relative w-full">
+          <input
+            type="text"
+            id="mobileSearch"
+            oninput="handleSearch(this.value)"
+            placeholder="Search crochet clips, charms, plushies..."
+            class="w-full pl-9 pr-4 py-2 rounded-full bg-white border border-borderWarm text-xs text-espresso placeholder-cocoa/60 focus:outline-none focus:border-terracotta"
+          />
+          <svg class="w-4 h-4 text-cocoa absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+        </div>
+      </div>
     </div>
   </header>
 
-  <section class="hero">
-    <h2>Handmade With Love & Yarn</h2>
-    <p>Custom crochet keychains, fingerless gloves, hair garlands, plushies & gifts crafted to order.</p>
-    <div class="badges">
-      <span class="badge">🧶 100% Handmade</span>
-      <span class="badge">🎨 Custom Shades</span>
-      <span class="badge">🚚 Pan-India Delivery</span>
+  <!-- =========================================================
+       HERO SECTION WITH TILTED SWAYING SPOTLIGHT CARDS
+       ========================================================= -->
+  <section class="max-w-7xl mx-auto px-3 sm:px-6 pt-5 sm:pt-8 pb-6">
+    <div class="rounded-3xl bg-gradient-to-br from-sand via-blush/50 to-white border border-borderWarm p-5 sm:p-9 shadow-2xs">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+        <!-- Hero Left Copy -->
+        <div class="lg:col-span-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-terracotta/25 text-terracotta text-xs font-bold mb-3">
+            <span>🧶 Hand-Crocheted in India</span>
+            <span>•</span>
+            <span>Made to Keep</span>
+          </div>
+          <h2 class="font-serif text-4xl sm:text-5xl font-bold text-espresso leading-[1.08]">
+            Soft Yarn Stories, <span class="italic text-terracotta">Stitched by Hand</span>
+          </h2>
+          <p class="text-sm sm:text-base text-cocoa mt-3 leading-relaxed max-w-xl mx-auto lg:mx-0">
+            Every hair clip, keychain, mirror wrap, and amigurumi plush at Hastkalaa is handcrafted slowly in small batches. Custom colours are always welcome!
+          </p>
+          <div class="mt-5 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+            <a
+              href="#catalogSection"
+              class="px-5 py-2.5 rounded-full bg-terracotta hover:bg-terracottaHover text-white text-xs sm:text-sm font-bold shadow-sm transition"
+            >
+              Pick a Handmade Piece →
+            </a>
+            <button
+              type="button"
+              onclick="openTrackModal()"
+              class="px-4 py-2.5 rounded-full bg-white hover:bg-sand text-espresso border border-borderWarm text-xs sm:text-sm font-semibold transition cursor-pointer"
+            >
+              Track Existing Order
+            </button>
+          </div>
+        </div>
+
+        <!-- Hero Right: 2 Tilted Dashed-Border Swaying Spotlight Cards -->
+        <div id="heroSpotlightCards" class="lg:col-span-6 grid grid-cols-2 gap-3 sm:gap-6 px-1 sm:px-4 pt-2">
+          <!-- Populated via JS with #7 Sunflower Turtle Plush & #11 Jellyfish Keychain -->
+        </div>
+      </div>
     </div>
   </section>
 
-  <div class="controls">
-    <input type="text" id="searchInput" class="search-input" placeholder="Search crochet keychains, gloves, flowers..." oninput="renderProducts()" />
-    <div class="tabs" id="categoryTabs">
-      <button class="tab-btn active" onclick="setCategory('All', this)">All</button>
-      <button class="tab-btn" onclick="setCategory('Keychains', this)">Keychains</button>
-      <button class="tab-btn" onclick="setCategory('Wearables', this)">Gloves & Tops</button>
-      <button class="tab-btn" onclick="setCategory('Hair Accessories', this)">Hair & Gajra</button>
-      <button class="tab-btn" onclick="setCategory('Plushies & Decor', this)">Plushies & Flowers</button>
+  <!-- =========================================================
+       DARK CONTINUOUS SCROLLING TICKER BAR (#1E1916)
+       ========================================================= -->
+  <div class="bg-espresso text-white py-2.5 overflow-hidden border-y border-espresso select-none">
+    <div class="animate-marquee text-xs sm:text-sm font-semibold tracking-wide">
+      <span class="mx-6">🧶 100% Hand-Crocheted in India</span>
+      <span class="mx-6 text-amber-300">•</span>
+      <span class="mx-6">✨ Made Slowly With Love</span>
+      <span class="mx-6 text-amber-300">•</span>
+      <span class="mx-6">🎨 Custom Colours Available</span>
+      <span class="mx-6 text-amber-300">•</span>
+      <span class="mx-6">🚚 Free Delivery Above ₹999</span>
+      <span class="mx-6 text-amber-300">•</span>
+      <span class="mx-6">💝 Gift-Ready Packaging</span>
+      <span class="mx-6 text-amber-300">•</span>
+      <!-- Duplicate sequence for seamless infinite loop -->
+      <span class="mx-6">🧶 100% Hand-Crocheted in India</span>
+      <span class="mx-6 text-amber-300">•</span>
+      <span class="mx-6">✨ Made Slowly With Love</span>
+      <span class="mx-6 text-amber-300">•</span>
+      <span class="mx-6">🎨 Custom Colours Available</span>
+      <span class="mx-6 text-amber-300">•</span>
+      <span class="mx-6">🚚 Free Delivery Above ₹999</span>
+      <span class="mx-6 text-amber-300">•</span>
+      <span class="mx-6">💝 Gift-Ready Packaging</span>
+      <span class="mx-6 text-amber-300">•</span>
     </div>
   </div>
 
-  <main class="container">
-    <div class="grid" id="productGrid"></div>
+  <!-- =========================================================
+       LEFT-TO-RIGHT HORIZONTALLY SCROLLING SHELF
+       ========================================================= -->
+  <section class="max-w-7xl mx-auto px-3 sm:px-6 pt-8 pb-4">
+    <div class="flex items-end justify-between gap-3 mb-4">
+      <div>
+        <p class="text-[11px] font-bold uppercase tracking-widest text-terracotta">Fresh Off The Hook</p>
+        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-espresso">New Products Are Here</h3>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          type="button"
+          onclick="scrollHorizontalShelf(-260)"
+          aria-label="Scroll Left"
+          class="w-9 h-9 rounded-full bg-white hover:bg-sand border border-borderWarm flex items-center justify-center text-espresso font-bold shadow-2xs transition cursor-pointer"
+        >
+          ←
+        </button>
+        <button
+          type="button"
+          onclick="scrollHorizontalShelf(260)"
+          aria-label="Scroll Right"
+          class="w-9 h-9 rounded-full bg-white hover:bg-sand border border-borderWarm flex items-center justify-center text-espresso font-bold shadow-2xs transition cursor-pointer"
+        >
+          →
+        </button>
+      </div>
+    </div>
+
+    <div
+      id="horizontalShelf"
+      class="flex gap-3 sm:gap-4 overflow-x-auto no-scrollbar scroll-smooth pb-2"
+    >
+      <!-- Horizontal shelf cards populated via JS -->
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MAIN CATALOG GRID (ALL 17 HANDCRAFTED PIECES)
+       ========================================================= -->
+  <main id="catalogSection" class="max-w-7xl mx-auto px-3 sm:px-6 pt-6 pb-16">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4">
+      <div>
+        <p class="text-[11px] font-bold uppercase tracking-widest text-terracotta">Complete Boutique Collection</p>
+        <h3 class="font-serif text-2xl sm:text-4xl font-bold text-espresso">
+          All <span id="totalCatalogBadgeCount">17</span> Handcrafted Pieces
+        </h3>
+      </div>
+      <p id="catalogCountText" class="text-xs font-semibold text-cocoa">
+        Showing 17 handmade creations
+      </p>
+    </div>
+
+    <!-- Category Filter Pills -->
+    <div id="categoryFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-3">
+      <!-- Populated dynamically via JS -->
+    </div>
+
+    <!-- Responsive 2-col Mobile / 4-col Desktop Product Grid -->
+    <div id="productGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
+      <!-- Product cards rendered here via JS -->
+    </div>
+
+    <!-- Empty Search State -->
+    <div id="emptyState" class="hidden text-center py-14 px-4 bg-white rounded-3xl border border-borderWarm mt-4">
+      <div class="text-4xl mb-2">🧶</div>
+      <h4 class="font-serif text-2xl font-bold text-espresso">No matching crochet pieces found</h4>
+      <p class="text-xs sm:text-sm text-cocoa mt-1">Try another search term or view all handcrafted items.</p>
+      <button
+        type="button"
+        onclick="resetFilters()"
+        class="mt-4 px-5 py-2.5 rounded-full bg-terracotta text-white text-xs sm:text-sm font-bold hover:bg-terracottaHover transition cursor-pointer"
+      >
+        Show All Pieces
+      </button>
+    </div>
   </main>
 
-  <footer>
-    <p><strong>Hastkalaa</strong> — Handcrafted Crochet Store</p>
-    <p>Instagram: @_hast.kalaa_ • WhatsApp Support: +91 88497 05214</p>
-    <button class="admin-trigger" onclick="openAdmin()">🔒 Admin</button>
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer class="bg-white border-t border-borderWarm text-espresso">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div>
+          <div class="flex items-center gap-2.5">
+            <img
+              src="https://i.ibb.co/274XSHVj/IMG-20261014-WA0015.jpg"
+              alt="Hastkalaa"
+              onerror="this.src='https://placehold.co/80x80/FBF7F2/7A342B?text=H'"
+              class="w-10 h-10 rounded-xl object-cover border border-borderWarm"
+            />
+            <div>
+              <h4 class="font-serif text-2xl font-bold leading-none">Hastkalaa</h4>
+              <p class="text-xs text-terracotta font-semibold">@_hast.kalaa_</p>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm text-cocoa mt-3 leading-relaxed">
+            Hand-crocheted pieces made slowly in small batches. Every stitch is put in by hand, never by a machine.
+          </p>
+        </div>
+
+        <div>
+          <h5 class="font-serif text-xl font-bold text-espresso mb-2.5">Shipping & Care</h5>
+          <ul class="text-xs sm:text-sm text-cocoa space-y-1.5">
+            <li>• <strong>Dispatch Time:</strong> 3–5 working days (freshly crocheted on order).</li>
+            <li>• <strong>Shipping Rates:</strong> ₹70 Standard / ₹90 Express (FREE on orders ₹999+).</li>
+            <li>• <strong>Care Guide:</strong> Gentle cold hand-wash & dry flat in shade.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h5 class="font-serif text-xl font-bold text-espresso mb-2.5">Connect With Us</h5>
+          <div class="flex flex-col gap-2.5">
+            <a
+              href="https://instagram.com/_hast.kalaa_"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-sand hover:bg-blush text-espresso text-xs sm:text-sm font-semibold border border-borderWarm transition"
+            >
+              <span>📸 Instagram (@_hast.kalaa_)</span>
+            </a>
+            <a
+              href="https://wa.me/918849705214?text=Hi%20Hastkalaa!%20I%20would%20like%20to%20enquire%20about%20a%20crochet%20order."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold transition"
+            >
+              <span>💬 WhatsApp (+91 88497 05214)</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-borderWarm mt-8 pt-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-cocoa">
+        <p>© 2026 Hastkalaa Handcrafted Crochet Boutique. Made by hand in India 🇮🇳</p>
+        <button
+          type="button"
+          onclick="openOwnerAuthModal()"
+          class="text-cocoa hover:text-terracotta font-semibold underline cursor-pointer"
+        >
+          🔒 Owner Admin Panel
+        </button>
+      </div>
+    </div>
   </footer>
 
-  <div class="sticky-bar" id="stickyBar">
-    <div>
-      <div style="font-size:12px;opacity:0.85;" id="stickyItems">0 items in cart</div>
-      <div style="font-size:15px;font-weight:800;" id="stickyTotal">₹0</div>
-    </div>
-    <button onclick="openCart()">View Cart & Order →</button>
-  </div>
-
-  <div class="toast" id="toast">Added to cart!</div>
-
-  <!-- Cart & Checkout Modal -->
-  <div class="modal-backdrop" id="cartModal">
-    <div class="modal">
-      <div class="modal-head">
-        <h3>Your Cart & Checkout</h3>
-        <button class="close-btn" onclick="closeModal('cartModal')">✕</button>
+  <!-- =========================================================
+       PRODUCT QUICK-VIEW MODAL
+       ========================================================= -->
+  <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-espresso/70 backdrop-blur-xs">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[92vh] overflow-y-auto border border-borderWarm shadow-2xl animate-fadeIn">
+      <div class="sticky top-0 z-10 bg-white/95 backdrop-blur-xs px-4 sm:px-6 py-3.5 border-b border-borderWarm flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span id="modalItemBadge" class="px-2.5 py-0.5 rounded-full bg-sand text-terracotta text-xs font-bold">Item #1</span>
+          <span id="modalCategory" class="text-xs font-semibold text-cocoa">Category</span>
+        </div>
+        <button
+          type="button"
+          onclick="closeProductModal()"
+          class="w-8 h-8 rounded-full bg-cream hover:bg-sand text-espresso font-bold flex items-center justify-center cursor-pointer"
+        >
+          ✕
+        </button>
       </div>
 
-      <div id="cartItemsList"></div>
+      <div class="p-4 sm:p-6 grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <!-- Image Viewer -->
+        <div>
+          <div class="relative aspect-[4/5] rounded-2xl overflow-hidden bg-cream border border-borderWarm">
+            <img
+              id="modalMainImage"
+              src=""
+              alt="Product Preview"
+              class="w-full h-full object-cover"
+            />
+            <button
+              type="button"
+              id="modalPrevImgBtn"
+              onclick="changeModalImage(-1)"
+              class="hidden absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 text-espresso font-bold shadow-sm cursor-pointer"
+            >
+              ‹
+            </button>
+            <button
+              type="button"
+              id="modalNextImgBtn"
+              onclick="changeModalImage(1)"
+              class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 text-espresso font-bold shadow-sm cursor-pointer"
+            >
+              ›
+            </button>
+          </div>
+          <div id="modalThumbnails" class="flex items-center gap-2 mt-2.5 overflow-x-auto no-scrollbar"></div>
+        </div>
 
-      <div id="checkoutSection">
-        <div class="form-group">
-          <label>Customer Name *</label>
-          <input type="text" id="custName" placeholder="Enter your full name" />
-        </div>
-        <div class="form-group">
-          <label>Delivery Region *</label>
-          <select id="shipZone" onchange="updateTotals()">
-            <option value="70">Gujarat (₹70 Delivery)</option>
-            <option value="90">Rest of India (₹90 Delivery)</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>Full Delivery Address & Pincode *</label>
-          <textarea id="custAddress" rows="2" placeholder="House/Flat, Street, City, State, Pincode"></textarea>
-        </div>
+        <!-- Product Options -->
+        <div class="flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <h3 id="modalTitle" class="font-serif text-2xl sm:text-3xl font-bold text-espresso leading-tight"></h3>
+            <div class="flex items-baseline gap-1.5">
+              <span id="modalPrice" class="text-2xl font-bold text-terracotta"></span>
+              <span id="modalUnit" class="text-xs font-medium text-cocoa"></span>
+            </div>
 
-        <div class="summary-box">
-          <div class="summary-row"><span>Items Subtotal</span><span id="subTotal">₹0</span></div>
-          <div class="summary-row"><span>Shipping (<span id="freeHint">Free above ₹999</span>)</span><span id="shipCost">₹0</span></div>
-          <div class="summary-total"><span>Total Payable</span><span id="grandTotal">₹0</span></div>
-        </div>
+            <div>
+              <label class="block text-xs font-bold text-espresso mb-1.5">Select Colour / Style Option:</label>
+              <div id="modalColorOptions" class="flex flex-wrap gap-1.5"></div>
+            </div>
 
-        <div class="qr-box">
-          <div style="font-size:12px;font-weight:700;color:var(--primary);">Scan & Pay via UPI (GPay / PhonePe / Paytm)</div>
-          <img id="upiQrImg" alt="UPI QR Code" />
-          <div style="font-size:11px;color:var(--muted);">Pay exact amount & share payment screenshot on WhatsApp</div>
-        </div>
+            <div>
+              <label for="modalCustomNote" class="block text-xs font-bold text-espresso mb-1">
+                Customisation Note (Optional)
+              </label>
+              <input
+                type="text"
+                id="modalCustomNote"
+                placeholder="e.g., Make in pastel lilac, gift wrap..."
+                class="w-full px-3 py-2 rounded-xl bg-cream border border-borderWarm text-xs text-espresso focus:outline-none focus:border-terracotta"
+              />
+            </div>
 
-        <button class="wa-btn" onclick="placeWhatsAppOrder()">📲 Place Order on WhatsApp</button>
+            <div>
+              <label class="block text-xs font-bold text-espresso mb-1">Quantity:</label>
+              <div class="inline-flex items-center bg-cream border border-borderWarm rounded-xl">
+                <button type="button" onclick="updateModalQty(-1)" class="w-9 h-9 font-bold text-espresso cursor-pointer">−</button>
+                <span id="modalQtyValue" class="w-9 text-center text-sm font-bold">1</span>
+                <button type="button" onclick="updateModalQty(1)" class="w-9 h-9 font-bold text-espresso cursor-pointer">+</button>
+              </div>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onclick="addSelectedProductToCart()"
+            class="w-full py-3 px-4 rounded-2xl bg-terracotta hover:bg-terracottaHover text-white text-sm font-bold shadow-sm transition cursor-pointer"
+          >
+            + Add to Basket
+          </button>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- Admin Modal -->
-  <div class="modal-backdrop" id="adminModal">
-    <div class="modal">
-      <div class="modal-head">
-        <h3>Hastkalaa Owner Panel</h3>
-        <button class="close-btn" onclick="closeModal('adminModal')">✕</button>
+  <!-- =========================================================
+       SLIDE-OUT CART & WHATSAPP QR CHECKOUT DRAWER
+       ========================================================= -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden justify-end bg-espresso/65 backdrop-blur-xs">
+    <div class="bg-white w-full max-w-md h-full flex flex-col shadow-2xl animate-fadeIn">
+      <!-- Drawer Header -->
+      <div class="px-4 sm:px-5 py-4 bg-cream border-b border-borderWarm flex items-center justify-between">
+        <div>
+          <h3 id="cartDrawerTitle" class="font-serif text-2xl font-bold text-espresso leading-none">Your Basket</h3>
+          <p id="cartDrawerSubtitle" class="text-xs text-cocoa mt-1">Review your handmade picks</p>
+        </div>
+        <button
+          type="button"
+          onclick="closeCartDrawer()"
+          class="w-8 h-8 rounded-full bg-white hover:bg-sand border border-borderWarm text-espresso font-bold flex items-center justify-center cursor-pointer"
+        >
+          ✕
+        </button>
       </div>
-      <div id="adminContent"></div>
+
+      <!-- Free Shipping Progress Bar -->
+      <div class="px-4 py-2.5 bg-sand/70 border-b border-borderWarm">
+        <p id="freeShippingText" class="text-xs font-bold text-espresso mb-1.5">
+          Add items worth ₹999+ to unlock FREE Delivery!
+        </p>
+        <div class="w-full h-2 rounded-full bg-white overflow-hidden border border-borderWarm">
+          <div id="freeShippingProgress" class="h-full bg-terracotta transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- STEP 1: CART ITEMS LIST -->
+      <div id="cartStepItems" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+
+      <!-- STEP 2: CHECKOUT FORM & OFFICIAL PAYMENT QR -->
+      <div id="cartStepCheckout" class="hidden flex-1 overflow-y-auto p-4 space-y-4">
+        <button
+          type="button"
+          onclick="showCartStep('items')"
+          class="text-xs font-bold text-terracotta hover:underline cursor-pointer"
+        >
+          ← Back to Basket Items
+        </button>
+
+        <!-- Delivery Address Form -->
+        <div class="p-3.5 rounded-2xl bg-cream border border-borderWarm space-y-2.5">
+          <h4 class="font-serif text-lg font-bold text-espresso">1. Delivery Details</h4>
+          <input type="text" id="custName" placeholder="Full Name *" class="w-full px-3 py-2 rounded-xl bg-white border border-borderWarm text-xs" />
+          <input type="tel" id="custPhone" placeholder="WhatsApp / Mobile Number *" class="w-full px-3 py-2 rounded-xl bg-white border border-borderWarm text-xs" />
+          <textarea id="custAddress" rows="2" placeholder="Complete House / Street / Landmark Address *" class="w-full px-3 py-2 rounded-xl bg-white border border-borderWarm text-xs"></textarea>
+          <div class="grid grid-cols-2 gap-2">
+            <input type="text" id="custCity" placeholder="City & State *" class="w-full px-3 py-2 rounded-xl bg-white border border-borderWarm text-xs" />
+            <input type="text" id="custPincode" placeholder="Pincode *" class="w-full px-3 py-2 rounded-xl bg-white border border-borderWarm text-xs" />
+          </div>
+        </div>
+
+        <!-- Shipping Speed Selection -->
+        <div class="p-3.5 rounded-2xl bg-cream border border-borderWarm space-y-2">
+          <h4 class="font-serif text-lg font-bold text-espresso">2. Shipping Method</h4>
+          <div id="freeShippingUnlockedBadge" class="hidden p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
+            🎉 Free Delivery Unlocked (Order ₹999+) — ₹0
+          </div>
+          <div id="shippingRadioGroup" class="space-y-2 text-xs">
+            <label class="flex items-center justify-between p-2.5 rounded-xl bg-white border border-borderWarm cursor-pointer">
+              <span class="flex items-center gap-2 font-semibold text-espresso">
+                <input type="radio" name="shippingTier" value="70" checked onchange="updateShippingTier(this.value)" class="accent-terracotta" />
+                Standard Delivery (5–7 days)
+              </span>
+              <span id="stdRateLabel" class="font-bold text-terracotta">₹70</span>
+            </label>
+            <label class="flex items-center justify-between p-2.5 rounded-xl bg-white border border-borderWarm cursor-pointer">
+              <span class="flex items-center gap-2 font-semibold text-espresso">
+                <input type="radio" name="shippingTier" value="90" onchange="updateShippingTier(this.value)" class="accent-terracotta" />
+                Express Priority Delivery (3–4 days)
+              </span>
+              <span id="expRateLabel" class="font-bold text-terracotta">₹90</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Official Hastkalaa UPI QR Code Payment -->
+        <div class="p-3.5 rounded-2xl bg-cream border border-borderWarm space-y-2.5 text-center">
+          <div class="flex items-center justify-between">
+            <h4 class="font-serif text-lg font-bold text-espresso">3. Scan & Pay via UPI</h4>
+            <span id="qrPayAmountBadge" class="px-2.5 py-1 rounded-full bg-terracotta text-white text-xs font-bold">Pay ₹0</span>
+          </div>
+          <p class="text-[11px] text-cocoa">Scan using GPay, PhonePe, Paytm or any UPI app</p>
+          <div class="w-44 h-44 mx-auto rounded-2xl overflow-hidden bg-white p-2 border border-borderWarm shadow-2xs">
+            <img
+              id="checkoutQrImage"
+              src="https://i.ibb.co/cXRDfn2m/IMG-20261130-WA0038.jpg"
+              alt="Hastkalaa Official Payment QR"
+              onerror="this.src='https://placehold.co/300x300/FFFFFF/7A342B?text=Hastkalaa+UPI+QR'"
+              class="w-full h-full object-contain"
+            />
+          </div>
+          <input
+            type="text"
+            id="upiTxnId"
+            placeholder="Enter 12-digit UPI UTR / Ref No. (or 'Sending Screenshot') *"
+            class="w-full px-3 py-2 rounded-xl bg-white border border-borderWarm text-xs text-center font-medium"
+          />
+        </div>
+      </div>
+
+      <!-- STEP 3: ORDER CONFIRMED SUCCESS SCREEN -->
+      <div id="cartStepSuccess" class="hidden flex-1 flex-col items-center justify-center p-6 text-center space-y-4">
+        <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-3xl">
+          ✓
+        </div>
+        <div>
+          <h4 class="font-serif text-3xl font-bold text-espresso">Order Placed!</h4>
+          <p class="text-xs text-cocoa mt-1">Your order details are ready to send on WhatsApp.</p>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-cream border border-borderWarm w-full">
+          <p class="text-[11px] text-cocoa uppercase font-bold">Your Tracking Order ID</p>
+          <div class="flex items-center justify-center gap-2 mt-1">
+            <span id="confirmedOrderIdText" class="text-base font-bold text-terracotta">HK-2026-0000</span>
+            <button
+              type="button"
+              onclick="copyConfirmedOrderId()"
+              class="px-2.5 py-1 rounded-lg bg-white border border-borderWarm text-[11px] font-bold text-espresso cursor-pointer"
+            >
+              Copy
+            </button>
+          </div>
+        </div>
+        <a
+          id="reopenWhatsappBtn"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full py-3 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition"
+        >
+          💬 Send Order & Screenshot on WhatsApp
+        </a>
+        <button
+          type="button"
+          onclick="closeCartDrawer()"
+          class="text-xs font-semibold text-cocoa hover:text-espresso underline cursor-pointer"
+        >
+          Continue Shopping
+        </button>
+      </div>
+
+      <!-- Drawer Sticky Footer -->
+      <div id="cartDrawerFooter" class="hidden p-4 bg-cream border-t border-borderWarm space-y-2.5">
+        <div class="space-y-1 text-xs">
+          <div class="flex justify-between text-cocoa">
+            <span>Subtotal</span>
+            <span id="cartSubtotalText" class="font-semibold text-espresso">₹0</span>
+          </div>
+          <div class="flex justify-between text-cocoa">
+            <span id="cartShippingLabel">Delivery Charge</span>
+            <span id="cartShippingText" class="font-semibold text-espresso">₹70</span>
+          </div>
+          <div class="flex justify-between text-sm font-bold text-espresso pt-1.5 border-t border-borderWarm">
+            <span>Grand Total</span>
+            <span id="cartGrandTotalText" class="text-terracotta">₹0</span>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="proceedToCheckoutBtn"
+          onclick="showCartStep('checkout')"
+          class="w-full py-3 px-4 rounded-2xl bg-terracotta hover:bg-terracottaHover text-white text-sm font-bold shadow-sm transition cursor-pointer"
+        >
+          Proceed to Checkout →
+        </button>
+
+        <button
+          type="button"
+          id="placeOrderBtn"
+          onclick="submitOrderAndOpenWhatsApp()"
+          class="hidden w-full py-3 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition cursor-pointer"
+        >
+          Confirm & Send on WhatsApp 💬
+        </button>
+      </div>
     </div>
   </div>
 
+  <!-- =========================================================
+       ORDER TRACKING MODAL
+       ========================================================= -->
+  <div id="trackModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso/70 backdrop-blur-xs">
+    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[88vh] flex flex-col border border-borderWarm shadow-2xl overflow-hidden animate-fadeIn">
+      <div class="px-5 py-4 bg-cream border-b border-borderWarm flex items-center justify-between">
+        <div>
+          <h3 class="font-serif text-2xl font-bold text-espresso leading-none">Track Your Order</h3>
+          <p class="text-xs text-cocoa mt-1">Enter your Order ID (e.g., HK-2026-1234) or Phone</p>
+        </div>
+        <button
+          type="button"
+          onclick="closeTrackModal()"
+          class="w-8 h-8 rounded-full bg-white border border-borderWarm text-espresso font-bold flex items-center justify-center cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="p-4 sm:p-5 space-y-4 overflow-y-auto">
+        <div class="flex gap-2">
+          <input
+            type="text"
+            id="trackSearchInput"
+            oninput="searchTrackedOrder()"
+            placeholder="Search Order ID or Mobile Number..."
+            class="flex-1 px-3.5 py-2.5 rounded-xl bg-cream border border-borderWarm text-xs sm:text-sm focus:outline-none focus:border-terracotta"
+          />
+          <button
+            type="button"
+            onclick="searchTrackedOrder()"
+            class="px-4 py-2.5 rounded-xl bg-terracotta text-white text-xs sm:text-sm font-bold cursor-pointer"
+          >
+            Search
+          </button>
+        </div>
+
+        <div id="trackResultContainer" class="space-y-3"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       OWNER PASSWORD MODAL (PIN: 6817)
+       ========================================================= -->
+  <div id="ownerAuthModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-espresso/75 backdrop-blur-xs">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 border border-borderWarm shadow-2xl text-center animate-fadeIn">
+      <div class="w-14 h-14 rounded-2xl bg-espresso text-amber-300 flex items-center justify-center mx-auto mb-3 shadow-sm">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+      </div>
+      <h3 class="font-serif text-2xl font-bold text-espresso">Owner Admin Access</h3>
+      <p class="text-xs text-cocoa mt-1">Enter your 4-digit owner password to manage orders, products & rates.</p>
+
+      <form onsubmit="verifyOwnerPin(event)" class="mt-4 space-y-3">
+        <input
+          type="password"
+          id="ownerPinInput"
+          maxlength="8"
+          inputmode="numeric"
+          placeholder="••••"
+          class="w-full text-center tracking-[0.5em] text-xl font-bold py-3 px-4 rounded-2xl bg-cream border border-borderWarm text-espresso focus:outline-none focus:border-terracotta"
+        />
+        <p id="ownerPinError" class="hidden text-xs font-semibold text-red-600">
+          Incorrect password! Please enter the valid owner PIN.
+        </p>
+        <div class="flex gap-2 pt-1">
+          <button
+            type="button"
+            onclick="closeOwnerAuthModal()"
+            class="flex-1 py-2.5 rounded-xl bg-sand hover:bg-blush text-espresso text-xs font-bold cursor-pointer"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            class="flex-1 py-2.5 rounded-xl bg-terracotta hover:bg-terracottaHover text-white text-xs font-bold shadow-sm cursor-pointer"
+          >
+            Unlock Panel →
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       OWNER ADMIN DASHBOARD MODAL
+       ========================================================= -->
+  <div id="ownerDashboardModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-2 sm:p-4 bg-espresso/75 backdrop-blur-xs">
+    <div class="bg-white rounded-3xl max-w-5xl w-full max-h-[94vh] flex flex-col border border-borderWarm shadow-2xl overflow-hidden animate-fadeIn">
+      <!-- Dashboard Top Bar -->
+      <div class="px-4 sm:px-6 py-4 bg-espresso text-white flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-terracotta flex items-center justify-center font-serif text-xl font-bold">
+            H
+          </div>
+          <div>
+            <h3 class="font-serif text-xl sm:text-2xl font-bold leading-none">Hastkalaa Owner Dashboard</h3>
+            <p class="text-[11px] text-amber-200/90 mt-1">Manage Orders, Add Item #18+, & Configure Store Rates</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            onclick="lockOwnerPanel()"
+            class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition cursor-pointer"
+          >
+            🔒 Lock
+          </button>
+          <button
+            type="button"
+            onclick="closeOwnerDashboard()"
+            class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold flex items-center justify-center transition cursor-pointer"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Dashboard Tabs -->
+      <div class="px-4 sm:px-6 pt-3 bg-cream border-b border-borderWarm flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <button
+          type="button"
+          id="ownerTabBtnOrders"
+          onclick="switchOwnerTab('orders')"
+          class="px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold border-b-2 border-terracotta text-terracotta bg-white cursor-pointer whitespace-nowrap"
+        >
+          📦 Customer Orders (<span id="ownerOrderCountBadge">0</span>)
+        </button>
+        <button
+          type="button"
+          id="ownerTabBtnCatalog"
+          onclick="switchOwnerTab('catalog')"
+          class="px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold border-b-2 border-transparent text-cocoa hover:text-espresso cursor-pointer whitespace-nowrap"
+        >
+          🧶 Catalog & Add Item #18+ (<span id="ownerProductCountBadge">17</span>)
+        </button>
+        <button
+          type="button"
+          id="ownerTabBtnSettings"
+          onclick="switchOwnerTab('settings')"
+          class="px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold border-b-2 border-transparent text-cocoa hover:text-espresso cursor-pointer whitespace-nowrap"
+        >
+          ⚙️ Store & Shipping Settings
+        </button>
+      </div>
+
+      <!-- TAB 1: ORDERS MANAGEMENT -->
+      <div id="ownerTabOrders" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 bg-cream/40">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="p-3.5 rounded-2xl bg-white border border-borderWarm">
+            <p class="text-[11px] text-cocoa font-semibold">Total Orders</p>
+            <p id="statTotalOrders" class="text-xl font-bold text-espresso mt-0.5">0</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white border border-borderWarm">
+            <p class="text-[11px] text-cocoa font-semibold">Pending / Crafting</p>
+            <p id="statPendingOrders" class="text-xl font-bold text-terracotta mt-0.5">0</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white border border-borderWarm">
+            <p class="text-[11px] text-cocoa font-semibold">Delivered</p>
+            <p id="statDeliveredOrders" class="text-xl font-bold text-emerald-600 mt-0.5">0</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white border border-borderWarm">
+            <p class="text-[11px] text-cocoa font-semibold">Total Revenue</p>
+            <p id="statTotalRevenue" class="text-xl font-bold text-espresso mt-0.5">₹0</p>
+          </div>
+        </div>
+
+        <div id="ownerOrdersList" class="space-y-3"></div>
+      </div>
+
+      <!-- TAB 2: CATALOG & ADD NEW PRODUCT (ITEM #18+) -->
+      <div id="ownerTabCatalog" class="hidden flex-1 overflow-y-auto p-4 sm:p-6 space-y-5 bg-cream/40">
+        <div class="p-4 sm:p-5 rounded-2xl bg-white border border-borderWarm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 class="font-serif text-xl font-bold text-espresso">+ Add New Crochet Product (Item #<span id="nextItemSerialLabel">18</span>)</h4>
+              <p class="text-xs text-cocoa">Paste direct i.ibb.co image link(s), name, rate, and colour variants.</p>
+            </div>
+            <button
+              type="button"
+              onclick="exportCatalogCode()"
+              class="px-3 py-1.5 rounded-xl bg-sand hover:bg-blush text-espresso text-xs font-bold border border-borderWarm cursor-pointer"
+            >
+              📋 Copy Updated Catalog JSON
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-cocoa mb-1">Product Name *</label>
+              <input type="text" id="newProdName" placeholder="e.g., Handmade Crochet Sunflower Keychain" class="w-full px-3 py-2 rounded-xl bg-cream border border-borderWarm text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-cocoa mb-1">Price (₹) *</label>
+              <input type="number" id="newProdPrice" placeholder="e.g., 249" class="w-full px-3 py-2 rounded-xl bg-cream border border-borderWarm text-sm" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-cocoa mb-1">Category *</label>
+              <select id="newProdCategory" class="w-full px-3 py-2 rounded-xl bg-cream border border-borderWarm text-sm">
+                <option value="Hair Accessories">Hair Accessories</option>
+                <option value="Keychains & Charms">Keychains & Charms</option>
+                <option value="Decor & Bike">Decor & Bike</option>
+                <option value="Plush & Pouches">Plush & Pouches</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-cocoa mb-1">Unit (pc / pair / set)</label>
+              <input type="text" id="newProdUnit" value="pc" placeholder="pc" class="w-full px-3 py-2 rounded-xl bg-cream border border-borderWarm text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-cocoa mb-1">Colour Options (comma separated)</label>
+              <input type="text" id="newProdColors" placeholder="e.g., Pink, Lavender, Cream" class="w-full px-3 py-2 rounded-xl bg-cream border border-borderWarm text-sm" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-cocoa mb-1">Direct Image URL(s) (comma separated for multiple photos) *</label>
+            <input type="text" id="newProdImages" placeholder="https://i.ibb.co/..." class="w-full px-3 py-2 rounded-xl bg-cream border border-borderWarm text-sm" />
+          </div>
+
+          <button
+            type="button"
+            onclick="addNewProductFromOwner()"
+            class="px-5 py-2.5 rounded-xl bg-terracotta hover:bg-terracottaHover text-white text-xs sm:text-sm font-bold shadow-sm cursor-pointer"
+          >
+            + Add Item to Live Storefront
+          </button>
+        </div>
+
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h4 class="font-serif text-xl font-bold text-espresso">Manage Existing Items</h4>
+            <button
+              type="button"
+              onclick="resetCatalogToDefault()"
+              class="text-xs font-semibold text-red-600 hover:underline cursor-pointer"
+            >
+              Reset to Default 17 Items
+            </button>
+          </div>
+          <div id="ownerCatalogList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: STORE & SHIPPING SETTINGS -->
+      <div id="ownerTabSettings" class="hidden flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 bg-cream/40">
+        <div class="max-w-xl bg-white p-5 rounded-2xl border border-borderWarm space-y-4">
+          <h4 class="font-serif text-xl font-bold text-espresso">Store Configuration</h4>
+
+          <div>
+            <label class="block text-xs font-semibold text-cocoa mb-1">WhatsApp Order Receiving Number (with 91)</label>
+            <input type="text" id="setWhatsappNumber" class="w-full px-3.5 py-2 rounded-xl bg-cream border border-borderWarm text-sm" />
+          </div>
+
+          <div class="grid grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-cocoa mb-1">Standard Ship (₹)</label>
+              <input type="number" id="setStdShipping" class="w-full px-3 py-2 rounded-xl bg-cream border border-borderWarm text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-cocoa mb-1">Express Ship (₹)</label>
+              <input type="number" id="setExpShipping" class="w-full px-3 py-2 rounded-xl bg-cream border border-borderWarm text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-cocoa mb-1">Free Above (₹)</label>
+              <input type="number" id="setFreeThreshold" class="w-full px-3 py-2 rounded-xl bg-cream border border-borderWarm text-sm" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-cocoa mb-1">Official Payment QR Code URL</label>
+            <input type="text" id="setQrUrl" class="w-full px-3.5 py-2 rounded-xl bg-cream border border-borderWarm text-sm" />
+          </div>
+
+          <button
+            type="button"
+            onclick="saveOwnerStoreSettings()"
+            class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm cursor-pointer"
+          >
+            Save Store Settings ✓
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       TOAST NOTIFICATION BANNER
+       ========================================================= -->
+  <div id="toastBanner" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[70] hidden px-4 py-2.5 rounded-2xl bg-espresso text-white text-xs sm:text-sm font-semibold shadow-xl items-center gap-2">
+    <span id="toastMessage">Added to basket!</span>
+  </div>
+
+  <!-- =========================================================
+       MAIN APPLICATION SCRIPT (100% CLEAN & VALID SYNTAX)
+       ========================================================= -->
   <script>
-    const WHATSAPP_NUMBER = "918849705214";
-    const UPI_ID = "8849705214@ybl";
-    const ADMIN_PASS = "6817";
-
-    const defaultProducts = [
-      { id: 1, name: "Watermelon Slice Keychain", category: "Keychains", price: 149, emoji: "🍉", tag: "Bestseller", desc: "Cute juicy watermelon crochet keychain with keyring.", colors: ["Red & Green", "Pink & Green"] },
-      { id: 2, name: "Sweet Strawberry Keychain", category: "Keychains", price: 149, emoji: "🍓", tag: "Popular", desc: "Soft hand-knitted strawberry charm for bags & keys.", colors: ["Classic Red", "Baby Pink"] },
-      { id: 3, name: "Mini Bunny Keychain", category: "Keychains", price: 199, emoji: "🐰", tag: "Cute", desc: "Adorable amigurumi bunny keychain with bow detail.", colors: ["White", "Cream", "Soft Pink"] },
-      { id: 4, name: "Paw AirPod / Coin Pouch", category: "Keychains", price: 249, emoji: "🐾", tag: "Trending", desc: "Protective paw-shaped crochet pouch for earbuds & coins.", colors: ["White & Pink", "Brown & Cream", "Black & Pink"] },
-      { id: 5, name: "Evil Eye Keychain", category: "Keychains", price: 129, emoji: "🧿", tag: "Gift Pick", desc: "Handcrafted protective evil eye charm for keys or car.", colors: ["Royal Blue", "Turquoise"] },
-      { id: 6, name: "Fingerless Gloves (Detachable Charms)", category: "Wearables", price: 399, emoji: "🧤", tag: "Custom", desc: "Cozy fingerless gloves with swap-ready heart, sunflower & bow pins.", colors: ["Ivory White", "Blush Pink", "Beige", "Black"] },
-      { id: 7, name: "Crochet Halter / Summer Top", category: "Wearables", price: 899, emoji: "👚", tag: "Made to Order", desc: "Breathable cotton yarn handmade crop top tailored to size.", colors: ["Cream", "Sage Green", "Lavender", "Custom"] },
-      { id: 8, name: "Bow Crochet Headband", category: "Hair Accessories", price: 199, emoji: "🎀", tag: "New", desc: "Soft tie-up crochet headband with dainty bow pattern.", colors: ["Pastel Pink", "Off-White", "Brown"] },
-      { id: 9, name: "Jasmine Mogra Hair Gajra", category: "Hair Accessories", price: 249, emoji: "🤍", tag: "Festive", desc: "Reusable handmade crochet mogra garland for buns & braids.", colors: ["Pure White", "White & Gold"] },
-      { id: 10, name: "Rose & Daisy Hair Clips (Set of 2)", category: "Hair Accessories", price: 159, emoji: "🌼", tag: "Combo", desc: "Alligator clips topped with hand-crocheted daisies & roses.", colors: ["Yellow & White", "Red & Pink"] },
-      { id: 11, name: "Single Crochet Sunflower Stick", category: "Plushies & Decor", price: 229, emoji: "🌻", tag: "Forever Flower", desc: "Never-fading handmade sunflower stem for gifting & desk decor.", colors: ["Yellow & Brown"] },
-      { id: 12, name: "Crochet Red Rose Bouquet", category: "Plushies & Decor", price: 499, emoji: "🌹", tag: "Gift Special", desc: "Wrapped bouquet of 3 handmade crochet roses.", colors: ["Crimson Red", "Pink & White"] },
-      { id: 13, name: "Mini Octopus Plushie", category: "Plushies & Decor", price: 279, emoji: "🐙", tag: "Cute", desc: "Squishy amigurumi octopus desk buddy.", colors: ["Pastel Blue", "Peach", "Lavender"] },
-      { id: 14, name: "Crochet Coaster Set (Set of 4)", category: "Plushies & Decor", price: 349, emoji: "🧶", tag: "Home", desc: "Thick absorbent floral coasters for dining & coffee tables.", colors: ["Earthy Mix", "Pastel Mix"] }
+    const DEFAULT_PRODUCTS = [
+      {
+        id: 1,
+        name: "Handmade Crochet Cat-Ear Hair Clips Pair",
+        price: 279,
+        unit: "pair",
+        category: "Hair Accessories",
+        colors: ["White & Pink", "Black & Pink"],
+        images: [
+          "https://i.ibb.co/wNs4sg84/IMG-20261130-WA0021.jpg",
+          "https://i.ibb.co/tw2z0KG7/IMG-20261201-120151.jpg",
+          "https://i.ibb.co/GvTrWJtB/IMG-20261130-WA0020.jpg"
+        ]
+      },
+      {
+        id: 2,
+        name: "Handmade Crochet Flower Fridge Magnets (Set of 5)",
+        price: 399,
+        unit: "set",
+        category: "Decor & Bike",
+        colors: ["Set of 5 (Daisy & Rose)"],
+        images: [
+          "https://i.ibb.co/9mFSKYN6/IMG-20261130-WA0022.jpg"
+        ]
+      },
+      {
+        id: 3,
+        name: "Handmade Crochet Car Hanging Swing Charms",
+        price: 280,
+        unit: "pc",
+        category: "Decor & Bike",
+        colors: ["Bunny", "Duck", "Frog", "Chick"],
+        images: [
+          "https://i.ibb.co/BHLqVzJf/IMG-20261130-WA0023.jpg"
+        ]
+      },
+      {
+        id: 4,
+        name: "Handmade Crochet Daisy Flower Bike / Scooter Mirror Wrap",
+        price: 279,
+        unit: "pc",
+        category: "Decor & Bike",
+        colors: ["Classic White & Yellow Daisy"],
+        images: [
+          "https://i.ibb.co/2Y17PFB1/IMG-20261130-WA0024.jpg"
+        ]
+      },
+      {
+        id: 5,
+        name: "Handmade Crochet Pink Tulip Flower Bike / Scooter Mirror Wrap Charm",
+        price: 279,
+        unit: "pc",
+        category: "Decor & Bike",
+        colors: ["Pink Tulip"],
+        images: [
+          "https://i.ibb.co/Vcjfp1p5/IMG-20261130-WA0025.jpg"
+        ]
+      },
+      {
+        id: 6,
+        name: "Handmade Crochet Daisy Flower Bookmark with Tassel",
+        price: 229,
+        unit: "pc",
+        category: "Decor & Bike",
+        colors: ["White Daisy"],
+        images: [
+          "https://i.ibb.co/5dLW0JW/IMG-20261130-WA0026.jpg"
+        ]
+      },
+      {
+        id: 7,
+        name: "Handmade Crochet Sunflower Turtle Amigurumi Plush",
+        price: 619,
+        unit: "pc",
+        category: "Plush & Pouches",
+        colors: ["Sunflower Green"],
+        images: [
+          "https://i.ibb.co/svgJkRc2/IMG-20261130-WA0027.jpg"
+        ]
+      },
+      {
+        id: 8,
+        name: "Handmade Crochet Double Flower Hair Claw Clip",
+        price: 269,
+        unit: "pc",
+        category: "Hair Accessories",
+        colors: ["Brown & Cream Flowers"],
+        images: [
+          "https://i.ibb.co/s9mFR9nn/IMG-20261130-WA0028.jpg"
+        ]
+      },
+      {
+        id: 9,
+        name: "Handmade Crochet Ribbon Bow Alligator Hair Clips",
+        price: 269,
+        unit: "pc",
+        category: "Hair Accessories",
+        colors: ["Red", "Pink", "Baby Pink", "Cream", "Yellow"],
+        images: [
+          "https://i.ibb.co/G3tpQD3G/IMG-20261130-WA0029.jpg"
+        ]
+      },
+      {
+        id: 10,
+        name: "Handmade Crochet Baby Pink Ribbon Bow Bag Charm / Keychain",
+        price: 379,
+        unit: "pc",
+        category: "Keychains & Charms",
+        colors: ["Baby Pink with Pearl Bead"],
+        images: [
+          "https://i.ibb.co/Kp1CcmCj/IMG-20261130-WA0030.jpg"
+        ]
+      },
+      {
+        id: 11,
+        name: "Handmade Crochet Pink & White Jellyfish Keychain / Bag Charm",
+        price: 399,
+        unit: "pc",
+        category: "Keychains & Charms",
+        colors: ["Pink & White"],
+        images: [
+          "https://i.ibb.co/kgV4syjy/IMG-20261130-WA0031.jpg"
+        ]
+      },
+      {
+        id: 12,
+        name: "Handmade Crochet Plumeria Frangipani Flower Hair Clip",
+        price: 299,
+        unit: "pc",
+        category: "Hair Accessories",
+        colors: ["White & Soft Pink Center"],
+        images: [
+          "https://i.ibb.co/gM7dLqSv/IMG-20261130-WA0032.jpg"
+        ]
+      },
+      {
+        id: 13,
+        name: "Handmade Crochet Ruffle Hair Scrunchies",
+        price: 379,
+        unit: "pc",
+        category: "Hair Accessories",
+        colors: [
+          "Blue/White",
+          "Green/White",
+          "Navy/Lavender",
+          "White/Green",
+          "White/Lavender",
+          "White/Blue",
+          "Navy/Blue"
+        ],
+        images: [
+          "https://i.ibb.co/90ycXS2/IMG-20261130-WA0033.jpg"
+        ]
+      },
+      {
+        id: 14,
+        name: "Handmade Crochet Pastel Yellow Cute Star Phone Charm / Strap",
+        price: 179,
+        unit: "pc",
+        category: "Keychains & Charms",
+        colors: ["Pastel Yellow"],
+        images: [
+          "https://i.ibb.co/PzT28fwG/IMG-20261130-WA0034.jpg"
+        ]
+      },
+      {
+        id: 15,
+        name: "Handmade Crochet 5-Tier Purple, Lavender & Cream Hearts Phone Charm",
+        price: 189,
+        unit: "pc",
+        category: "Keychains & Charms",
+        colors: ["Purple & Lavender"],
+        images: [
+          "https://i.ibb.co/6Q0DndH/IMG-20261130-WA0035.jpg"
+        ]
+      },
+      {
+        id: 16,
+        name: "Handmade Crochet Apple Mini Pouch / Card & Coin Wallet",
+        price: 280,
+        unit: "pc",
+        category: "Plush & Pouches",
+        colors: ["Red Apple", "Green Apple"],
+        images: [
+          "https://i.ibb.co/KjzMrB1z/IMG-20261130-WA0036.jpg"
+        ]
+      },
+      {
+        id: 17,
+        name: "Handmade Crochet Chubby Bear Keychain with Star Clasp",
+        price: 279,
+        unit: "pc",
+        category: "Keychains & Charms",
+        colors: ["Caramel Light Brown", "Dark Chocolate Brown"],
+        images: [
+          "https://i.ibb.co/75JDxr4/IMG-20261130-WA0037.jpg"
+        ]
+      }
     ];
 
-    let products = JSON.parse(localStorage.getItem("hastkalaa_products")) || defaultProducts;
-    let cart = JSON.parse(localStorage.getItem("hastkalaa_cart")) || [];
-    let orders = JSON.parse(localStorage.getItem("hastkalaa_orders")) || [];
-    let currentCategory = "All";
+    const OWNER_PIN = "6817";
+    let isOwnerUnlocked = false;
 
-    function saveState() {
-      localStorage.setItem("hastkalaa_products", JSON.stringify(products));
-      localStorage.setItem("hastkalaa_cart", JSON.stringify(cart));
-      localStorage.setItem("hastkalaa_orders", JSON.stringify(orders));
+    const DEFAULT_STORE_CONFIG = {
+      whatsappNumber: "918849705214",
+      freeShippingThreshold: 999,
+      standardShippingCharge: 70,
+      expressShippingCharge: 90,
+      qrCodeUrl: "https://i.ibb.co/cXRDfn2m/IMG-20261130-WA0038.jpg"
+    };
+
+    let PRODUCTS = [];
+    let STORE_CONFIG = { ...DEFAULT_STORE_CONFIG };
+    let cart = [];
+    let savedOrders = [];
+
+    try {
+      const storedProducts = JSON.parse(localStorage.getItem("hastkalaa_products") || "null");
+      PRODUCTS = Array.isArray(storedProducts) && storedProducts.length > 0 ? storedProducts : [...DEFAULT_PRODUCTS];
+    } catch (e) {
+      PRODUCTS = [...DEFAULT_PRODUCTS];
     }
 
-    function setCategory(cat, btn) {
-      currentCategory = cat;
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
+    try {
+      const storedConfig = JSON.parse(localStorage.getItem("hastkalaa_config") || "null");
+      if (storedConfig) STORE_CONFIG = { ...DEFAULT_STORE_CONFIG, ...storedConfig };
+    } catch (e) {
+      STORE_CONFIG = { ...DEFAULT_STORE_CONFIG };
+    }
+
+    try {
+      cart = JSON.parse(localStorage.getItem("hastkalaa_cart") || "[]");
+    } catch (e) {
+      cart = [];
+    }
+
+    try {
+      savedOrders = JSON.parse(localStorage.getItem("hastkalaa_orders") || "[]");
+    } catch (e) {
+      savedOrders = [];
+    }
+
+    const CATEGORIES = [
+      "All",
+      "Hair Accessories",
+      "Keychains & Charms",
+      "Decor & Bike",
+      "Plush & Pouches"
+    ];
+
+    let activeCategory = "All";
+    let searchQuery = "";
+    let selectedShippingTier = STORE_CONFIG.standardShippingCharge;
+
+    let currentModalProduct = null;
+    let currentModalImgIndex = 0;
+    let currentModalColor = "";
+    let currentModalQty = 1;
+    let lastConfirmedOrder = null;
+
+    document.addEventListener("DOMContentLoaded", () => {
+      syncStoreConfigToUI();
+      renderHeroSpotlightCards();
+      renderHorizontalShelf();
+      renderCategoryFilters();
+      renderProducts();
+      updateCartBadge();
+    });
+
+    function syncStoreConfigToUI() {
+      document.getElementById("topFreeThreshold").textContent = "₹" + STORE_CONFIG.freeShippingThreshold;
+      document.getElementById("stdRateLabel").textContent = "₹" + STORE_CONFIG.standardShippingCharge;
+      document.getElementById("expRateLabel").textContent = "₹" + STORE_CONFIG.expressShippingCharge;
+      document.getElementById("checkoutQrImage").src = STORE_CONFIG.qrCodeUrl;
+
+      const radios = document.querySelectorAll('input[name="shippingTier"]');
+      if (radios[0]) radios[0].value = STORE_CONFIG.standardShippingCharge;
+      if (radios[1]) radios[1].value = STORE_CONFIG.expressShippingCharge;
+    }
+
+    // =========================================================================
+    // HERO SWAYING SPOTLIGHT CARDS (#7 & #11)
+    // =========================================================================
+    function renderHeroSpotlightCards() {
+      const container = document.getElementById("heroSpotlightCards");
+      if (!container || PRODUCTS.length === 0) return;
+
+      const featuredOne = PRODUCTS.find((p) => p.id === 7) || PRODUCTS[0];
+      const featuredTwo = PRODUCTS.find((p) => p.id === 11) || PRODUCTS[1] || PRODUCTS[0];
+
+      const picks = [
+        { item: featuredOne, swayClass: "sway-card-left", badge: "🎀 Bestseller" },
+        { item: featuredTwo, swayClass: "sway-card-right", badge: "✨ Cute Pick" }
+      ];
+
+      container.innerHTML = picks
+        .map(
+          (entry) => `
+          <div
+            onclick="openProductModal(${entry.item.id})"
+            class="${entry.swayClass} bg-white p-2.5 sm:p-3 rounded-3xl border-2 border-dashed border-terracotta/45 shadow-md cursor-pointer"
+          >
+            <div class="relative aspect-[4/5] rounded-2xl overflow-hidden bg-cream">
+              <img
+                src="${entry.item.images[0]}"
+                alt="${entry.item.name}"
+                onerror="this.src='https://placehold.co/400x500/FBF7F2/7A342B?text=Hastkalaa'"
+                class="w-full h-full object-cover"
+              />
+              <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-white/95 text-terracotta text-[10px] font-bold shadow-2xs">
+                ${entry.badge}
+              </span>
+            </div>
+            <div class="pt-2.5 px-1">
+              <p class="text-xs sm:text-sm font-bold text-espresso truncate">${entry.item.name}</p>
+              <div class="flex items-center justify-between mt-1">
+                <span class="text-xs sm:text-sm font-bold text-terracotta">₹${entry.item.price}</span>
+                <span class="text-[11px] font-semibold text-cocoa">Shop →</span>
+              </div>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    // =========================================================================
+    // LEFT-TO-RIGHT HORIZONTAL PRODUCT SHELF
+    // =========================================================================
+    function renderHorizontalShelf() {
+      const shelf = document.getElementById("horizontalShelf");
+      if (!shelf) return;
+
+      shelf.innerHTML = PRODUCTS.map(
+        (item) => `
+        <div
+          onclick="openProductModal(${item.id})"
+          class="w-40 sm:w-52 shrink-0 bg-white rounded-2xl border border-borderWarm overflow-hidden shadow-2xs hover:shadow-md hover:border-terracotta/40 transition cursor-pointer group"
+        >
+          <div class="relative aspect-[4/5] bg-cream overflow-hidden">
+            <img
+              src="${item.images[0]}"
+              alt="${item.name}"
+              loading="lazy"
+              onerror="this.src='https://placehold.co/320x400/FBF7F2/7A342B?text=Hastkalaa'"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            />
+            <button
+              type="button"
+              onclick="event.stopPropagation(); quickAddOrOpen(${item.id})"
+              aria-label="Quick Add"
+              class="absolute bottom-2 right-2 w-8 h-8 rounded-full bg-white/95 hover:bg-terracotta text-espresso hover:text-white font-bold shadow-sm flex items-center justify-center transition cursor-pointer"
+            >
+              +
+            </button>
+          </div>
+          <div class="p-2.5 sm:p-3">
+            <h4 class="text-xs font-bold text-espresso line-clamp-1">${item.name}</h4>
+            <p class="text-xs font-bold text-terracotta mt-1">₹${item.price}</p>
+          </div>
+        </div>
+      `
+      ).join("");
+    }
+
+    function scrollHorizontalShelf(offset) {
+      const shelf = document.getElementById("horizontalShelf");
+      if (shelf) {
+        shelf.scrollBy({ left: offset, behavior: "smooth" });
+      }
+    }
+
+    // =========================================================================
+    // CATEGORY & SEARCH FILTERING
+    // =========================================================================
+    function renderCategoryFilters() {
+      const container = document.getElementById("categoryFilters");
+      container.innerHTML = CATEGORIES.map((cat) => {
+        const isActive = cat === activeCategory;
+        return `
+          <button
+            type="button"
+            onclick="selectCategory('${cat}')"
+            class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer ${
+              isActive
+                ? "bg-terracotta text-white shadow-2xs"
+                : "bg-white text-espresso border border-borderWarm hover:bg-sand"
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      renderCategoryFilters();
       renderProducts();
     }
 
+    function handleSearch(val) {
+      searchQuery = val.trim().toLowerCase();
+      document.getElementById("desktopSearch").value = val;
+      document.getElementById("mobileSearch").value = val;
+      renderProducts();
+    }
+
+    function resetFilters() {
+      activeCategory = "All";
+      searchQuery = "";
+      document.getElementById("desktopSearch").value = "";
+      document.getElementById("mobileSearch").value = "";
+      renderCategoryFilters();
+      renderProducts();
+    }
+
+    // =========================================================================
+    // MAIN CATALOG GRID RENDERING
+    // =========================================================================
     function renderProducts() {
-      const q = document.getElementById("searchInput").value.toLowerCase().trim();
       const grid = document.getElementById("productGrid");
-      const filtered = products.filter(p => {
-        const matchCat = currentCategory === "All" || p.category === currentCategory;
-        const matchSearch = p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q);
-        return matchCat && matchSearch;
+      const emptyState = document.getElementById("emptyState");
+      const countText = document.getElementById("catalogCountText");
+      document.getElementById("totalCatalogBadgeCount").textContent = PRODUCTS.length;
+
+      const filtered = PRODUCTS.filter((item) => {
+        const matchesCat = activeCategory === "All" || item.category === activeCategory;
+        const matchesSearch =
+          !searchQuery ||
+          item.name.toLowerCase().includes(searchQuery) ||
+          item.category.toLowerCase().includes(searchQuery) ||
+          item.colors.some((c) => c.toLowerCase().includes(searchQuery)) ||
+          `#${item.id}` === searchQuery;
+        return matchesCat && matchesSearch;
       });
 
-      grid.innerHTML = filtered.map(p => `
-        <div class="card">
-          <div class="thumb">
-            <span class="tag">${p.tag}</span>
-            <span>${p.emoji}</span>
-          </div>
-          <div class="card-body">
-            <div class="card-title">${p.name}</div>
-            <div class="card-desc">${p.desc}</div>
-            <select class="color-select" id="color-${p.id}">
-              ${p.colors.map(c => `<option value="${c}">${c}</option>`).join("")}
-            </select>
-            <input type="text" class="custom-note" id="note-${p.id}" placeholder="Custom note (optional)" />
-            <div class="card-footer">
-              <span class="price">₹${p.price}</span>
-              <button class="add-btn" onclick="addToCart(${p.id})">+ Add</button>
-            </div>
-          </div>
-        </div>
-      `).join("");
-    }
+      countText.textContent = `Showing ${filtered.length} handmade creation${filtered.length === 1 ? "" : "s"}`;
 
-    function addToCart(id) {
-      const prod = products.find(p => p.id === id);
-      const color = document.getElementById(`color-${id}`).value;
-      const note = document.getElementById(`note-${id}`).value.trim();
-      const key = `${id}-${color}-${note}`;
-
-      const existing = cart.find(item => item.key === key);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        cart.push({ key, id: prod.id, name: prod.name, price: prod.price, color, note, qty: 1 });
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
       }
-      saveState();
-      updateCartUI();
-      showToast(`Added ${prod.name}`);
+
+      emptyState.classList.add("hidden");
+      grid.innerHTML = filtered
+        .map((item) => {
+          const hasMultiplePhotos = item.images.length > 1;
+          const colorPreview =
+            item.colors.length > 2
+              ? `${item.colors.slice(0, 2).join(", ")} +${item.colors.length - 2} more`
+              : item.colors.join(" • ");
+
+          return `
+            <article
+              onclick="openProductModal(${item.id})"
+              class="group bg-white rounded-2xl sm:rounded-3xl border border-borderWarm overflow-hidden shadow-2xs hover:shadow-md hover:border-terracotta/40 transition-all duration-300 flex flex-col cursor-pointer"
+            >
+              <div class="relative aspect-[4/5] bg-cream overflow-hidden">
+                <img
+                  src="${item.images[0]}"
+                  alt="${item.name}"
+                  loading="lazy"
+                  onerror="this.src='https://placehold.co/400x500/FBF7F2/7A342B?text=Hastkalaa+%23${item.id}'"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-lg bg-white/95 text-espresso text-[11px] font-bold shadow-2xs">
+                  #${item.id}
+                </span>
+                ${
+                  hasMultiplePhotos
+                    ? `<span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-lg bg-espresso/85 text-white text-[10px] font-semibold">
+                        📷 ${item.images.length}
+                      </span>`
+                    : ""
+                }
+              </div>
+
+              <div class="p-3 sm:p-4 flex-1 flex flex-col justify-between">
+                <div>
+                  <p class="text-[10px] sm:text-[11px] font-bold text-terracotta uppercase tracking-wider">
+                    ${item.category}
+                  </p>
+                  <h4 class="text-xs sm:text-sm font-bold text-espresso mt-1 line-clamp-2 leading-snug group-hover:text-terracotta transition-colors">
+                    ${item.name}
+                  </h4>
+                  <p class="text-[11px] text-cocoa mt-1.5 line-clamp-1">
+                    ${colorPreview}
+                  </p>
+                </div>
+
+                <div class="mt-3 pt-2.5 border-t border-borderWarm/70 flex items-center justify-between gap-2">
+                  <div>
+                    <span class="text-sm sm:text-base font-bold text-espresso">₹${item.price}</span>
+                    <span class="text-[11px] text-cocoa">/ ${item.unit}</span>
+                  </div>
+                  <button
+                    type="button"
+                    onclick="event.stopPropagation(); quickAddOrOpen(${item.id})"
+                    class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-sand group-hover:bg-terracotta text-espresso group-hover:text-white text-xs font-bold transition cursor-pointer"
+                  >
+                    ${item.colors.length > 1 ? "Options" : "+ Add"}
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
     }
 
-    function showToast(msg) {
-      const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.style.display = "block";
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => { t.style.display = "none"; }, 1800);
-    }
-
-    function updateCartUI() {
-      const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
-      const sub = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
-
-      document.getElementById("headerCount").textContent = totalQty;
-      const bar = document.getElementById("stickyBar");
-      if (totalQty > 0) {
-        bar.classList.add("show");
-        document.getElementById("stickyItems").textContent = `${totalQty} item${totalQty > 1 ? "s" : ""} in cart`;
-        document.getElementById("stickyTotal").textContent = `₹${sub}`;
+    // =========================================================================
+    // PRODUCT QUICK-VIEW MODAL
+    // =========================================================================
+    function quickAddOrOpen(productId) {
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (!product) return;
+      if (product.colors.length > 1) {
+        openProductModal(productId);
       } else {
-        bar.classList.remove("show");
+        addToCart(product, product.colors[0], "", 1);
       }
-      renderCartModal();
     }
 
-    function renderCartModal() {
-      const list = document.getElementById("cartItemsList");
-      const checkout = document.getElementById("checkoutSection");
+    function openProductModal(productId) {
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (!product) return;
+
+      currentModalProduct = product;
+      currentModalImgIndex = 0;
+      currentModalColor = product.colors[0];
+      currentModalQty = 1;
+
+      document.getElementById("modalItemBadge").textContent = `Item #${product.id}`;
+      document.getElementById("modalCategory").textContent = product.category;
+      document.getElementById("modalTitle").textContent = product.name;
+      document.getElementById("modalPrice").textContent = `₹${product.price}`;
+      document.getElementById("modalUnit").textContent = `/ ${product.unit}`;
+      document.getElementById("modalCustomNote").value = "";
+      document.getElementById("modalQtyValue").textContent = "1";
+
+      updateModalGallery();
+      renderModalColorPills();
+
+      const modal = document.getElementById("productModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeProductModal() {
+      const modal = document.getElementById("productModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function updateModalGallery() {
+      if (!currentModalProduct) return;
+      const images = currentModalProduct.images;
+      document.getElementById("modalMainImage").src = images[currentModalImgIndex];
+
+      const prevBtn = document.getElementById("modalPrevImgBtn");
+      const nextBtn = document.getElementById("modalNextImgBtn");
+      const thumbContainer = document.getElementById("modalThumbnails");
+
+      if (images.length > 1) {
+        prevBtn.classList.remove("hidden");
+        nextBtn.classList.remove("hidden");
+        thumbContainer.innerHTML = images
+          .map(
+            (img, idx) => `
+            <button
+              type="button"
+              onclick="setModalImage(${idx})"
+              class="w-14 h-14 rounded-xl overflow-hidden border-2 shrink-0 cursor-pointer ${
+                idx === currentModalImgIndex ? "border-terracotta" : "border-borderWarm opacity-70"
+              }"
+            >
+              <img src="${img}" alt="Thumb ${idx + 1}" class="w-full h-full object-cover" />
+            </button>
+          `
+          )
+          .join("");
+      } else {
+        prevBtn.classList.add("hidden");
+        nextBtn.classList.add("hidden");
+        thumbContainer.innerHTML = "";
+      }
+    }
+
+    function changeModalImage(step) {
+      if (!currentModalProduct) return;
+      const total = currentModalProduct.images.length;
+      currentModalImgIndex = (currentModalImgIndex + step + total) % total;
+      updateModalGallery();
+    }
+
+    function setModalImage(index) {
+      currentModalImgIndex = index;
+      updateModalGallery();
+    }
+
+    function renderModalColorPills() {
+      if (!currentModalProduct) return;
+      const container = document.getElementById("modalColorOptions");
+      container.innerHTML = currentModalProduct.colors
+        .map((color) => {
+          const selected = color === currentModalColor;
+          return `
+            <button
+              type="button"
+              onclick="selectModalColor('${color.replace(/'/g, "\\'")}')"
+              class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
+                selected
+                  ? "bg-terracotta text-white border-terracotta shadow-2xs"
+                  : "bg-cream text-espresso border-borderWarm hover:bg-sand"
+              }"
+            >
+              ${color}
+            </button>
+          `;
+        })
+        .join("");
+    }
+
+    function selectModalColor(color) {
+      currentModalColor = color;
+      renderModalColorPills();
+    }
+
+    function updateModalQty(delta) {
+      currentModalQty = Math.max(1, currentModalQty + delta);
+      document.getElementById("modalQtyValue").textContent = currentModalQty;
+    }
+
+    function addSelectedProductToCart() {
+      if (!currentModalProduct) return;
+      const note = document.getElementById("modalCustomNote").value.trim();
+      addToCart(currentModalProduct, currentModalColor, note, currentModalQty);
+      closeProductModal();
+    }
+
+    // =========================================================================
+    // CART & CHECKOUT FLOW
+    // =========================================================================
+    function addToCart(product, color, note, qty) {
+      const existingIndex = cart.findIndex(
+        (item) => item.id === product.id && item.color === color && item.note === note
+      );
+
+      if (existingIndex > -1) {
+        cart[existingIndex].qty += qty;
+      } else {
+        cart.push({
+          id: product.id,
+          name: product.name,
+          price: product.price,
+          unit: product.unit,
+          image: product.images[0],
+          color,
+          note,
+          qty
+        });
+      }
+
+      saveCart();
+      updateCartBadge();
+      showToast(`Added "${product.name}" to your basket!`);
+    }
+
+    function updateCartItemQty(index, delta) {
+      if (!cart[index]) return;
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      saveCart();
+      updateCartBadge();
+      renderCartDrawer();
+    }
+
+    function removeCartItem(index) {
+      cart.splice(index, 1);
+      saveCart();
+      updateCartBadge();
+      renderCartDrawer();
+    }
+
+    function saveCart() {
+      localStorage.setItem("hastkalaa_cart", JSON.stringify(cart));
+    }
+
+    function updateCartBadge() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById("headerCartBadge").textContent = totalItems;
+    }
+
+    function calculateTotals() {
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const isFreeShipping = subtotal >= STORE_CONFIG.freeShippingThreshold;
+      const shipping = subtotal === 0 ? 0 : isFreeShipping ? 0 : selectedShippingTier;
+      const grandTotal = subtotal + shipping;
+      return { subtotal, isFreeShipping, shipping, grandTotal };
+    }
+
+    function updateShippingTier(rate) {
+      selectedShippingTier = Number(rate);
+      renderCartDrawer();
+    }
+
+    function openCartDrawer() {
+      const drawer = document.getElementById("cartDrawer");
+      drawer.classList.remove("hidden");
+      drawer.classList.add("flex");
+      showCartStep("items");
+      renderCartDrawer();
+    }
+
+    function closeCartDrawer() {
+      const drawer = document.getElementById("cartDrawer");
+      drawer.classList.add("hidden");
+      drawer.classList.remove("flex");
+    }
+
+    function showCartStep(step) {
+      const itemsStep = document.getElementById("cartStepItems");
+      const checkoutStep = document.getElementById("cartStepCheckout");
+      const successStep = document.getElementById("cartStepSuccess");
+      const footer = document.getElementById("cartDrawerFooter");
+      const proceedBtn = document.getElementById("proceedToCheckoutBtn");
+      const placeOrderBtn = document.getElementById("placeOrderBtn");
+      const title = document.getElementById("cartDrawerTitle");
+      const subtitle = document.getElementById("cartDrawerSubtitle");
+
+      itemsStep.classList.add("hidden");
+      checkoutStep.classList.add("hidden");
+      successStep.classList.add("hidden");
+      successStep.classList.remove("flex");
+
+      if (step === "items") {
+        title.textContent = "Your Basket";
+        subtitle.textContent = "Review your handmade picks";
+        itemsStep.classList.remove("hidden");
+        footer.classList.toggle("hidden", cart.length === 0);
+        proceedBtn.classList.remove("hidden");
+        placeOrderBtn.classList.add("hidden");
+      } else if (step === "checkout") {
+        if (cart.length === 0) return;
+        title.textContent = "Checkout & UPI Payment";
+        subtitle.textContent = "Scan QR & send order on WhatsApp";
+        checkoutStep.classList.remove("hidden");
+        footer.classList.remove("hidden");
+        proceedBtn.classList.add("hidden");
+        placeOrderBtn.classList.remove("hidden");
+        renderCartDrawer();
+      } else if (step === "success") {
+        title.textContent = "Order Confirmed";
+        subtitle.textContent = "Thank you for supporting handmade";
+        successStep.classList.remove("hidden");
+        successStep.classList.add("flex");
+        footer.classList.add("hidden");
+      }
+    }
+
+    function renderCartDrawer() {
+      const itemsContainer = document.getElementById("cartStepItems");
+      const footer = document.getElementById("cartDrawerFooter");
+      const { subtotal, isFreeShipping, shipping, grandTotal } = calculateTotals();
+
+      const progressText = document.getElementById("freeShippingText");
+      const progressBar = document.getElementById("freeShippingProgress");
+      if (subtotal === 0) {
+        progressText.textContent = `Add items worth ₹${STORE_CONFIG.freeShippingThreshold}+ to unlock FREE Delivery!`;
+        progressBar.style.width = "0%";
+      } else if (isFreeShipping) {
+        progressText.textContent = "🎉 Yay! You unlocked FREE Delivery (₹0 Shipping)!";
+        progressBar.style.width = "100%";
+      } else {
+        const remaining = STORE_CONFIG.freeShippingThreshold - subtotal;
+        const pct = Math.min(100, Math.round((subtotal / STORE_CONFIG.freeShippingThreshold) * 100));
+        progressText.textContent = `Add ₹${remaining} more for FREE Delivery!`;
+        progressBar.style.width = `${pct}%`;
+      }
 
       if (cart.length === 0) {
-        list.innerHTML = `<p style="text-align:center;padding:24px 0;color:var(--muted);">Your cart is empty. Add handmade items to order!</p>`;
-        checkout.style.display = "none";
-        return;
-      }
-
-      checkout.style.display = "block";
-      list.innerHTML = cart.map((item, idx) => `
-        <div class="cart-item">
-          <div>
-            <strong>${item.name}</strong>
-            <div style="font-size:11px;color:var(--muted);">Shade: ${item.color}${item.note ? ` • Note: ${item.note}` : ""}</div>
-            <div style="font-weight:700;color:var(--primary);">₹${item.price * item.qty}</div>
+        footer.classList.add("hidden");
+        itemsContainer.innerHTML = `
+          <div class="text-center py-14 px-4">
+            <div class="text-4xl mb-2">🧶</div>
+            <h4 class="font-serif text-xl font-bold text-espresso">Your basket is empty</h4>
+            <p class="text-xs text-cocoa mt-1">Explore our handmade crochet hair clips, charms & plushies.</p>
+            <button
+              type="button"
+              onclick="closeCartDrawer()"
+              class="mt-4 px-5 py-2.5 rounded-full bg-terracotta text-white text-xs font-bold cursor-pointer"
+            >
+              Browse Boutique
+            </button>
           </div>
-          <div class="qty-controls">
-            <button class="qty-btn" onclick="changeQty(${idx}, -1)">−</button>
-            <span>${item.qty}</span>
-            <button class="qty-btn" onclick="changeQty(${idx}, 1)">+</button>
-          </div>
-        </div>
-      `).join("");
-
-      updateTotals();
-    }
-
-    function changeQty(idx, delta) {
-      cart[idx].qty += delta;
-      if (cart[idx].qty <= 0) cart.splice(idx, 1);
-      saveState();
-      updateCartUI();
-    }
-
-    function updateTotals() {
-      const sub = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
-      const zoneFee = parseInt(document.getElementById("shipZone").value, 10);
-      const ship = sub >= 999 ? 0 : zoneFee;
-      const grand = sub + ship;
-
-      document.getElementById("subTotal").textContent = `₹${sub}`;
-      document.getElementById("shipCost").textContent = ship === 0 ? "FREE (₹0)" : `₹${ship}`;
-      document.getElementById("freeHint").textContent = sub >= 999 ? "Unlocked!" : `Add ₹${999 - sub} more for FREE`;
-      document.getElementById("grandTotal").textContent = `₹${grand}`;
-
-      const upiUrl = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=Hastkalaa&am=${grand}&cu=INR`;
-      document.getElementById("upiQrImg").src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(upiUrl)}`;
-    }
-
-    function placeWhatsAppOrder() {
-      const name = document.getElementById("custName").value.trim();
-      const address = document.getElementById("custAddress").value.trim();
-      if (!name || !address) {
-        alert("Please enter your name and full delivery address.");
+        `;
         return;
       }
 
-      const sub = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
-      const zoneEl = document.getElementById("shipZone");
-      const ship = sub >= 999 ? 0 : parseInt(zoneEl.value, 10);
-      const grand = sub + ship;
-
-      const itemsText = cart.map((i, n) =>
-        `${n + 1}. ${i.name} (${i.color})${i.note ? ` [${i.note}]` : ""} x${i.qty} = ₹${i.price * i.qty}`
-      ).join("\n");
-
-      const orderObj = {
-        id: "HK" + Date.now().toString().slice(-5),
-        date: new Date().toLocaleString("en-IN"),
-        name,
-        address,
-        items: [...cart],
-        total: grand
-      };
-      orders.unshift(orderObj);
-      saveState();
-
-      const msg = `*New Order — Hastkalaa* 🧶\nOrder ID: ${orderObj.id}\n\n*Customer:* ${name}\n*Address:* ${address}\n\n*Items:*\n${itemsText}\n\n*Subtotal:* ₹${sub}\n*Shipping:* ₹${ship}\n*Total Paid:* ₹${grand}\n\n_(Attaching UPI payment screenshot)_`;
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
-    }
-
-    function openCart() {
-      updateCartUI();
-      document.getElementById("cartModal").classList.add("open");
-    }
-
-    function closeModal(id) {
-      document.getElementById(id).classList.remove("open");
-    }
-
-    function openAdmin() {
-      const pass = prompt("Enter Admin Password:");
-      if (pass !== ADMIN_PASS) {
-        if (pass !== null) alert("Incorrect password.");
-        return;
-      }
-      renderAdminPanel();
-      document.getElementById("adminModal").classList.add("open");
-    }
-
-    function renderAdminPanel() {
-      const box = document.getElementById("adminContent");
-      box.innerHTML = `
-        <h4 style="margin-bottom:8px;">Recent Local Orders (${orders.length})</h4>
-        <div style="max-height:180px;overflow-y:auto;border:1px solid var(--border);border-radius:10px;padding:8px;margin-bottom:14px;font-size:12px;">
-          ${orders.length === 0 ? "<p style='color:var(--muted);'>No orders placed on this browser yet.</p>" :
-            orders.map(o => `<div style="padding:6px 0;border-bottom:1px solid var(--border);"><strong>#${o.id}</strong> • ${o.name} • <strong>₹${o.total}</strong><br><span style="color:var(--muted);">${o.date}</span></div>`).join("")}
-        </div>
-        <h4 style="margin-bottom:8px;">Quick Price Editor</h4>
-        <div style="max-height:220px;overflow-y:auto;">
-          ${products.map((p, idx) => `
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:12px;">
-              <span>${p.emoji} ${p.name}</span>
-              <input type="number" value="${p.price}" style="width:78px;padding:4px 6px;border:1px solid var(--border);border-radius:6px;font-size:14px;" onchange="updateProductPrice(${idx}, this.value)" />
+      itemsContainer.innerHTML = cart
+        .map(
+          (item, index) => `
+          <div class="flex gap-3 p-3 rounded-2xl bg-cream border border-borderWarm">
+            <img
+              src="${item.image}"
+              alt="${item.name}"
+              class="w-16 h-20 rounded-xl object-cover border border-borderWarm shrink-0 bg-white"
+            />
+            <div class="flex-1 min-w-0">
+              <div class="flex items-start justify-between gap-2">
+                <h5 class="text-xs font-bold text-espresso line-clamp-2 leading-snug">
+                  #${item.id} ${item.name}
+                </h5>
+                <button
+                  type="button"
+                  onclick="removeCartItem(${index})"
+                  class="text-cocoa hover:text-red-600 text-xs p-0.5 cursor-pointer"
+                >✕</button>
+              </div>
+              <p class="text-[11px] text-terracotta font-semibold mt-0.5">Option: ${item.color}</p>
+              ${
+                item.note
+                  ? `<p class="text-[11px] text-cocoa italic mt-0.5 truncate">Note: "${item.note}"</p>`
+                  : ""
+              }
+              <div class="flex items-center justify-between mt-2">
+                <span class="text-xs font-bold text-espresso">₹${item.price * item.qty}</span>
+                <div class="flex items-center bg-white border border-borderWarm rounded-lg">
+                  <button type="button" onclick="updateCartItemQty(${index}, -1)" class="w-6 h-6 text-xs font-bold cursor-pointer">−</button>
+                  <span class="w-6 text-center text-xs font-bold">${item.qty}</span>
+                  <button type="button" onclick="updateCartItemQty(${index}, 1)" class="w-6 h-6 text-xs font-bold cursor-pointer">+</button>
+                </div>
+              </div>
             </div>
-          `).join("")}
-        </div>
-      `;
-    }
+          </div>
+        `
+        )
+        .join("");
 
-    function updateProductPrice(idx, val) {
-      const num = parseInt(val, 10);
-      if (num > 0) {
-        products[idx].price = num;
-        saveState();
-        renderProducts();
-        showToast("Price updated!");
+      document.getElementById("cartSubtotalText").textContent = `₹${subtotal}`;
+      document.getElementById("cartShippingLabel").textContent = isFreeShipping
+        ? `Delivery Charge (Order ₹${STORE_CONFIG.freeShippingThreshold}+)`
+        : `Delivery Charge (₹${selectedShippingTier})`;
+      document.getElementById("cartShippingText").textContent = isFreeShipping ? "FREE (₹0)" : `₹${shipping}`;
+      document.getElementById("cartGrandTotalText").textContent = `₹${grandTotal}`;
+      document.getElementById("qrPayAmountBadge").textContent = `Pay ₹${grandTotal}`;
+
+      const radioGroup = document.getElementById("shippingRadioGroup");
+      const freeBadge = document.getElementById("freeShippingUnlockedBadge");
+      if (isFreeShipping) {
+        radioGroup.classList.add("hidden");
+        freeBadge.classList.remove("hidden");
+      } else {
+        radioGroup.classList.remove("hidden");
+        freeBadge.classList.add("hidden");
       }
     }
 
-    renderProducts();
-    updateCartUI();
+    function submitOrderAndOpenWhatsApp() {
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const address = document.getElementById("custAddress").value.trim();
+      const city = document.getElementById("custCity").value.trim();
+      const pincode = document.getElementById("custPincode").value.trim();
+      const txnId = document.getElementById("upiTxnId").value.trim();
+
+      if (!name || !phone || !address || !city || !pincode) {
+        showToast("⚠️ Please fill in all delivery address fields.");
+        return;
+      }
+      if (!txnId) {
+        showToast("⚠️ Please enter UPI Transaction ID or write 'Sending Screenshot'.");
+        return;
+      }
+
+      const { subtotal, isFreeShipping, shipping, grandTotal } = calculateTotals();
+      const randomDigits = Math.floor(1000 + Math.random() * 9000);
+      const orderId = `HK-2026-${randomDigits}`;
+      const createdAt = new Date().toLocaleString("en-IN", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+
+      const orderRecord = {
+        orderId,
+        createdAt,
+        customer: { name, phone, address, city, pincode },
+        items: [...cart],
+        subtotal,
+        shipping,
+        grandTotal,
+        upiTxnId: txnId,
+        statusStep: 1
+      };
+
+      savedOrders.unshift(orderRecord);
+      localStorage.setItem("hastkalaa_orders", JSON.stringify(savedOrders));
+      lastConfirmedOrder = orderRecord;
+
+      const itemLines = orderRecord.items
+        .map(
+          (item, idx) =>
+            `${idx + 1}. *${item.name}* (#${item.id})\n   • Option: ${item.color} | Qty: ${item.qty} × ₹${item.price} = ₹${item.price * item.qty}${
+              item.note ? `\n   • Custom Note: ${item.note}` : ""
+            }`
+        )
+        .join("\n");
+
+      const waMessage = `🧶 *NEW ORDER — HASTKALAA* (@_hast.kalaa_)
+━━━━━━━━━━━━━━━━━━━━
+*Order ID:* ${orderId}
+*Date:* ${createdAt}
+
+*Customer Details:*
+• Name: ${name}
+• Phone: ${phone}
+• Address: ${address}, ${city} - ${pincode}
+
+*Ordered Items:*
+${itemLines}
+
+*Billing Summary:*
+• Subtotal: ₹${subtotal}
+• Shipping: ${isFreeShipping ? "FREE (₹0)" : `₹${shipping}`}
+• *Grand Total: ₹${grandTotal}*
+
+*Payment Details (UPI QR):*
+• UTR / Ref No.: ${txnId}
+_(Attaching payment screenshot below)_`;
+
+      const waUrl = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(waMessage)}`;
+
+      document.getElementById("confirmedOrderIdText").textContent = orderId;
+      document.getElementById("reopenWhatsappBtn").href = waUrl;
+
+      cart = [];
+      saveCart();
+      updateCartBadge();
+
+      showCartStep("success");
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+    }
+
+    function copyConfirmedOrderId() {
+      if (!lastConfirmedOrder) return;
+      const tempInput = document.createElement("input");
+      tempInput.value = lastConfirmedOrder.orderId;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand("copy");
+      document.body.removeChild(tempInput);
+      showToast(`Copied Order ID: ${lastConfirmedOrder.orderId}`);
+    }
+
+    // =========================================================================
+    // ORDER TRACKING MODAL
+    // =========================================================================
+    function openTrackModal() {
+      const modal = document.getElementById("trackModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.getElementById("trackSearchInput").value = "";
+      renderTrackedOrders(savedOrders);
+    }
+
+    function closeTrackModal() {
+      const modal = document.getElementById("trackModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function searchTrackedOrder() {
+      const query = document.getElementById("trackSearchInput").value.trim().toLowerCase();
+      if (!query) {
+        renderTrackedOrders(savedOrders);
+        return;
+      }
+      const matches = savedOrders.filter(
+        (o) =>
+          o.orderId.toLowerCase().includes(query) ||
+          o.customer.phone.includes(query)
+      );
+      renderTrackedOrders(matches, query);
+    }
+
+    function renderTrackedOrders(ordersList, query = "") {
+      const container = document.getElementById("trackResultContainer");
+
+      if (!ordersList || ordersList.length === 0) {
+        container.innerHTML = `
+          <div class="p-6 rounded-2xl bg-cream border border-borderWarm text-center">
+            <p class="text-sm font-bold text-espresso">
+              ${query ? `No local order found for "${query}"` : "No orders placed on this device yet"}
+            </p>
+            <p class="text-xs text-cocoa mt-1.5 leading-relaxed">
+              Placed an order on WhatsApp or Instagram? Tap below to ask Hastkalaa directly for live tracking!
+            </p>
+            <a
+              href="https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
+                `Hi Hastkalaa! I want to check the status of my order${query ? ` (${query})` : ""}.`
+              )}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 mt-4 px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold"
+            >
+              💬 Ask Status on WhatsApp
+            </a>
+          </div>
+        `;
+        return;
+      }
+
+      const steps = [
+        "Order Placed & Payment Verifying",
+        "Handcrafting in Progress 🧶",
+        "Packed & Dispatched 📦",
+        "Delivered 🌸"
+      ];
+
+      container.innerHTML = ordersList
+        .map(
+          (order) => `
+          <div class="p-4 rounded-2xl bg-cream border border-borderWarm space-y-3">
+            <div class="flex items-center justify-between border-b border-borderWarm pb-2.5">
+              <div>
+                <span class="text-xs font-bold text-terracotta">${order.orderId}</span>
+                <p class="text-[11px] text-cocoa">${order.createdAt}</p>
+              </div>
+              <span class="text-sm font-bold text-espresso">₹${order.grandTotal}</span>
+            </div>
+
+            <div class="space-y-2 py-1">
+              ${steps
+                .map((label, idx) => {
+                  const active = idx + 1 <= order.statusStep;
+                  return `
+                    <div class="flex items-center gap-2.5">
+                      <span class="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold ${
+                        active ? "bg-emerald-600 text-white" : "bg-white border border-borderWarm text-cocoa"
+                      }">
+                        ${active ? "✓" : idx + 1}
+                      </span>
+                      <span class="text-xs ${active ? "font-bold text-espresso" : "text-cocoa"}">${label}</span>
+                    </div>
+                  `;
+                })
+                .join("")}
+            </div>
+
+            ${
+              order.ownerNote
+                ? `<div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
+                    <strong>📦 Courier Update:</strong> ${order.ownerNote}
+                  </div>`
+                : ""
+            }
+
+            <div class="text-xs text-cocoa bg-white p-2.5 rounded-xl border border-borderWarm">
+              <strong>Items:</strong> ${order.items.map((i) => `${i.name} (${i.color} ×${i.qty})`).join(", ")}
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    // =========================================================================
+    // OWNER ADMIN PANEL (PASSWORD: 6817)
+    // =========================================================================
+    function openOwnerAuthModal() {
+      if (isOwnerUnlocked) {
+        openOwnerDashboard();
+        return;
+      }
+      const modal = document.getElementById("ownerAuthModal");
+      document.getElementById("ownerPinInput").value = "";
+      document.getElementById("ownerPinError").classList.add("hidden");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      setTimeout(() => document.getElementById("ownerPinInput").focus(), 100);
+    }
+
+    function closeOwnerAuthModal() {
+      const modal = document.getElementById("ownerAuthModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function verifyOwnerPin(event) {
+      event.preventDefault();
+      const enteredPin = document.getElementById("ownerPinInput").value.trim();
+      if (enteredPin === OWNER_PIN) {
+        isOwnerUnlocked = true;
+        closeOwnerAuthModal();
+        openOwnerDashboard();
+        showToast("🔓 Welcome Owner! Admin Panel Unlocked.");
+      } else {
+        document.getElementById("ownerPinError").classList.remove("hidden");
+        document.getElementById("ownerPinInput").value = "";
+        document.getElementById("ownerPinInput").focus();
+      }
+    }
+
+    function lockOwnerPanel() {
+      isOwnerUnlocked = false;
+      closeOwnerDashboard();
+      showToast("🔒 Owner Admin Panel Locked.");
+    }
+
+    function openOwnerDashboard() {
+      const modal = document.getElementById("ownerDashboardModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      switchOwnerTab("orders");
+      renderOwnerOrders();
+      renderOwnerCatalog();
+      populateOwnerSettingsForm();
+    }
+
+    function closeOwnerDashboard() {
+      const modal = document.getElementById("ownerDashboardModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function switchOwnerTab(tab) {
+      const tabs = ["orders", "catalog", "settings"];
+      tabs.forEach((t) => {
+        const panel = document.getElementById(`ownerTab${t.charAt(0).toUpperCase() + t.slice(1)}`);
+        const btn = document.getElementById(`ownerTabBtn${t.charAt(0).toUpperCase() + t.slice(1)}`);
+        if (t === tab) {
+          panel.classList.remove("hidden");
+          btn.classList.add("border-terracotta", "text-terracotta", "bg-white");
+          btn.classList.remove("border-transparent", "text-cocoa");
+        } else {
+          panel.classList.add("hidden");
+          btn.classList.remove("border-terracotta", "text-terracotta", "bg-white");
+          btn.classList.add("border-transparent", "text-cocoa");
+        }
+      });
+    }
+
+    function renderOwnerOrders() {
+      document.getElementById("ownerOrderCountBadge").textContent = savedOrders.length;
+      document.getElementById("statTotalOrders").textContent = savedOrders.length;
+
+      const pendingCount = savedOrders.filter((o) => o.statusStep < 4).length;
+      const deliveredCount = savedOrders.filter((o) => o.statusStep === 4).length;
+      const totalRevenue = savedOrders.reduce((sum, o) => sum + Number(o.grandTotal || 0), 0);
+
+      document.getElementById("statPendingOrders").textContent = pendingCount;
+      document.getElementById("statDeliveredOrders").textContent = deliveredCount;
+      document.getElementById("statTotalRevenue").textContent = `₹${totalRevenue}`;
+
+      const listContainer = document.getElementById("ownerOrdersList");
+      if (savedOrders.length === 0) {
+        listContainer.innerHTML = `
+          <div class="p-8 rounded-2xl bg-white border border-borderWarm text-center">
+            <p class="text-base font-bold text-espresso">No Orders Yet</p>
+            <p class="text-xs text-cocoa mt-1">Customer orders placed through checkout will automatically appear here.</p>
+          </div>
+        `;
+        return;
+      }
+
+      listContainer.innerHTML = savedOrders
+        .map(
+          (order, index) => `
+          <div class="p-4 rounded-2xl bg-white border border-borderWarm shadow-2xs space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-borderWarm pb-2.5">
+              <div>
+                <span class="px-2.5 py-0.5 rounded-lg bg-sand text-terracotta text-xs font-bold">${order.orderId}</span>
+                <span class="text-xs text-cocoa ml-2">${order.createdAt}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-bold text-espresso">Total: ₹${order.grandTotal}</span>
+                <button
+                  type="button"
+                  onclick="deleteOwnerOrder(${index})"
+                  class="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs font-semibold cursor-pointer"
+                >
+                  Delete
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+              <div class="p-3 rounded-xl bg-cream border border-borderWarm space-y-1">
+                <p class="font-bold text-espresso">👤 ${order.customer.name} (${order.customer.phone})</p>
+                <p class="text-cocoa">${order.customer.address}, ${order.customer.city} - ${order.customer.pincode}</p>
+                <p class="text-emerald-700 font-semibold">💳 UTR / Ref: ${order.upiTxnId}</p>
+              </div>
+              <div class="p-3 rounded-xl bg-cream border border-borderWarm space-y-1">
+                <p class="font-bold text-espresso">🧶 Ordered Items:</p>
+                ${order.items
+                  .map(
+                    (i) =>
+                      `<p class="text-cocoa">• #${i.id} ${i.name} — <strong>${i.color}</strong> × ${i.qty} (₹${i.price * i.qty})${
+                        i.note ? ` <em>[Note: ${i.note}]</em>` : ""
+                      }</p>`
+                  )
+                  .join("")}
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+              <div>
+                <label class="block text-[11px] font-bold text-cocoa mb-1">Order Stage</label>
+                <select
+                  onchange="updateOwnerOrderStatus(${index}, this.value)"
+                  class="w-full px-3 py-2 rounded-xl bg-cream border border-borderWarm text-xs font-semibold text-espresso"
+                >
+                  <option value="1" ${order.statusStep == 1 ? "selected" : ""}>1. Order Placed & Payment Verifying</option>
+                  <option value="2" ${order.statusStep == 2 ? "selected" : ""}>2. Handcrafting in Progress 🧶</option>
+                  <option value="3" ${order.statusStep == 3 ? "selected" : ""}>3. Packed & Dispatched 📦</option>
+                  <option value="4" ${order.statusStep == 4 ? "selected" : ""}>4. Delivered 🌸</option>
+                </select>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-[11px] font-bold text-cocoa mb-1">Tracking Link / Courier Note</label>
+                <div class="flex gap-2">
+                  <input
+                    type="text"
+                    id="ownerNoteInput_${index}"
+                    value="${(order.ownerNote || "").replace(/"/g, "&quot;")}"
+                    placeholder="e.g., Shipped via SpeedPost — Tracking #EM123456789IN"
+                    class="flex-1 px-3 py-2 rounded-xl bg-cream border border-borderWarm text-xs"
+                  />
+                  <button
+                    type="button"
+                    onclick="saveOwnerOrderNote(${index})"
+                    class="px-3.5 py-2 rounded-xl bg-espresso text-white text-xs font-bold cursor-pointer"
+                  >
+                    Save
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function updateOwnerOrderStatus(index, newStep) {
+      savedOrders[index].statusStep = Number(newStep);
+      localStorage.setItem("hastkalaa_orders", JSON.stringify(savedOrders));
+      renderOwnerOrders();
+      showToast(`Updated ${savedOrders[index].orderId} status!`);
+    }
+
+    function saveOwnerOrderNote(index) {
+      const noteVal = document.getElementById(`ownerNoteInput_${index}`).value.trim();
+      savedOrders[index].ownerNote = noteVal;
+      localStorage.setItem("hastkalaa_orders", JSON.stringify(savedOrders));
+      showToast(`Saved tracking update for ${savedOrders[index].orderId}!`);
+    }
+
+    function deleteOwnerOrder(index) {
+      const removedId = savedOrders[index].orderId;
+      savedOrders.splice(index, 1);
+      localStorage.setItem("hastkalaa_orders", JSON.stringify(savedOrders));
+      renderOwnerOrders();
+      showToast(`Removed order ${removedId}`);
+    }
+
+    function renderOwnerCatalog() {
+      document.getElementById("ownerProductCountBadge").textContent = PRODUCTS.length;
+      const nextId = PRODUCTS.length > 0 ? Math.max(...PRODUCTS.map((p) => p.id)) + 1 : 1;
+      document.getElementById("nextItemSerialLabel").textContent = nextId;
+
+      const container = document.getElementById("ownerCatalogList");
+      container.innerHTML = PRODUCTS.map(
+        (p, idx) => `
+        <div class="flex items-center gap-3 p-3 rounded-2xl bg-white border border-borderWarm">
+          <img src="${p.images[0]}" alt="${p.name}" class="w-14 h-14 rounded-xl object-cover border border-borderWarm shrink-0" />
+          <div class="flex-1 min-w-0">
+            <p class="text-xs font-bold text-espresso truncate">#${p.id} ${p.name}</p>
+            <p class="text-[11px] text-cocoa">${p.category} • ${p.colors.length} option(s)</p>
+            <div class="flex items-center gap-2 mt-1">
+              <span class="text-xs font-bold text-terracotta">₹</span>
+              <input
+                type="number"
+                value="${p.price}"
+                onchange="updateProductPriceFromOwner(${idx}, this.value)"
+                class="w-20 px-2 py-0.5 rounded-lg bg-cream border border-borderWarm text-xs font-bold text-espresso"
+              />
+              <span class="text-[11px] text-cocoa">/ ${p.unit}</span>
+            </div>
+          </div>
+          <button
+            type="button"
+            onclick="deleteProductFromOwner(${idx})"
+            class="px-2.5 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold cursor-pointer"
+          >
+            Remove
+          </button>
+        </div>
+      `
+      ).join("");
+    }
+
+    function addNewProductFromOwner() {
+      const name = document.getElementById("newProdName").value.trim();
+      const price = Number(document.getElementById("newProdPrice").value);
+      const category = document.getElementById("newProdCategory").value;
+      const unit = document.getElementById("newProdUnit").value.trim() || "pc";
+      const colorsRaw = document.getElementById("newProdColors").value.trim();
+      const imagesRaw = document.getElementById("newProdImages").value.trim();
+
+      if (!name || !price || !imagesRaw) {
+        showToast("⚠️ Please enter Product Name, Price, and Image URL.");
+        return;
+      }
+
+      const nextId = PRODUCTS.length > 0 ? Math.max(...PRODUCTS.map((p) => p.id)) + 1 : 1;
+      const colors = colorsRaw
+        ? colorsRaw.split(",").map((c) => c.trim()).filter(Boolean)
+        : ["Standard"];
+      const images = imagesRaw
+        .split(",")
+        .map((u) => u.trim())
+        .filter(Boolean);
+
+      PRODUCTS.push({
+        id: nextId,
+        name,
+        price,
+        unit,
+        category,
+        colors,
+        images
+      });
+
+      localStorage.setItem("hastkalaa_products", JSON.stringify(PRODUCTS));
+      renderHeroSpotlightCards();
+      renderHorizontalShelf();
+      renderProducts();
+      renderOwnerCatalog();
+
+      document.getElementById("newProdName").value = "";
+      document.getElementById("newProdPrice").value = "";
+      document.getElementById("newProdColors").value = "";
+      document.getElementById("newProdImages").value = "";
+
+      showToast(`✅ Item #${nextId} "${name}" added live!`);
+    }
+
+    function updateProductPriceFromOwner(index, newPrice) {
+      const parsed = Number(newPrice);
+      if (parsed > 0) {
+        PRODUCTS[index].price = parsed;
+        localStorage.setItem("hastkalaa_products", JSON.stringify(PRODUCTS));
+        renderHeroSpotlightCards();
+        renderHorizontalShelf();
+        renderProducts();
+        showToast(`Updated price for #${PRODUCTS[index].id} to ₹${parsed}`);
+      }
+    }
+
+    function deleteProductFromOwner(index) {
+      const removed = PRODUCTS[index];
+      PRODUCTS.splice(index, 1);
+      localStorage.setItem("hastkalaa_products", JSON.stringify(PRODUCTS));
+      renderHeroSpotlightCards();
+      renderHorizontalShelf();
+      renderProducts();
+      renderOwnerCatalog();
+      showToast(`Removed #${removed.id} ${removed.name}`);
+    }
+
+    function resetCatalogToDefault() {
+      PRODUCTS = [...DEFAULT_PRODUCTS];
+      localStorage.setItem("hastkalaa_products", JSON.stringify(PRODUCTS));
+      renderHeroSpotlightCards();
+      renderHorizontalShelf();
+      renderProducts();
+      renderOwnerCatalog();
+      showToast("Restored default 17 catalog items!");
+    }
+
+    function exportCatalogCode() {
+      const codeSnippet = JSON.stringify(PRODUCTS, null, 2);
+      const tempArea = document.createElement("textarea");
+      tempArea.value = codeSnippet;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      document.execCommand("copy");
+      document.body.removeChild(tempArea);
+      showToast("📋 Copied complete PRODUCTS JSON to clipboard!");
+    }
+
+    function populateOwnerSettingsForm() {
+      document.getElementById("setWhatsappNumber").value = STORE_CONFIG.whatsappNumber;
+      document.getElementById("setStdShipping").value = STORE_CONFIG.standardShippingCharge;
+      document.getElementById("setExpShipping").value = STORE_CONFIG.expressShippingCharge;
+      document.getElementById("setFreeThreshold").value = STORE_CONFIG.freeShippingThreshold;
+      document.getElementById("setQrUrl").value = STORE_CONFIG.qrCodeUrl;
+    }
+
+    function saveOwnerStoreSettings() {
+      STORE_CONFIG.whatsappNumber = document.getElementById("setWhatsappNumber").value.trim() || "918849705214";
+      STORE_CONFIG.standardShippingCharge = Number(document.getElementById("setStdShipping").value) || 70;
+      STORE_CONFIG.expressShippingCharge = Number(document.getElementById("setExpShipping").value) || 90;
+      STORE_CONFIG.freeShippingThreshold = Number(document.getElementById("setFreeThreshold").value) || 999;
+      STORE_CONFIG.qrCodeUrl = document.getElementById("setQrUrl").value.trim() || DEFAULT_STORE_CONFIG.qrCodeUrl;
+
+      localStorage.setItem("hastkalaa_config", JSON.stringify(STORE_CONFIG));
+      selectedShippingTier = STORE_CONFIG.standardShippingCharge;
+      syncStoreConfigToUI();
+      showToast("✅ Store & Shipping settings saved!");
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const banner = document.getElementById("toastBanner");
+      document.getElementById("toastMessage").textContent = msg;
+      banner.classList.remove("hidden");
+      banner.classList.add("flex");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add("hidden");
+        banner.classList.remove("flex");
+      }, 2800);
+    }
   </script>
 </body>
-</html>
+  </html>
