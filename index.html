@@ -32,8 +32,8 @@
   </script>
   <style>
     html, body { max-width: 100%; overflow-x: hidden; -webkit-text-size-adjust: 100%; }
-img, video, svg { max-width: 100%; height: auto; }
-input, select, textarea { font-size: 16px !important; }
+    img, video, svg { max-width: 100%; height: auto; }
+    input, select, textarea { font-size: 16px !important; }
 
     /* Custom scrollbar and utility classes */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -631,7 +631,7 @@ input, select, textarea { font-size: 16px !important; }
         </div>
         <div>
           <h4 class="font-serif text-3xl font-bold text-espresso">Order Placed!</h4>
-          <p class="text-xs text-cocoa mt-1">Your order details are ready to send on WhatsApp.</p>
+          <p class="text-xs text-cocoa mt-1">Your order details are saved & ready to send on WhatsApp.</p>
         </div>
         <div class="p-3.5 rounded-2xl bg-cream border border-borderWarm w-full">
           <p class="text-[11px] text-cocoa uppercase font-bold">Your Tracking Order ID</p>
@@ -726,8 +726,7 @@ input, select, textarea { font-size: 16px !important; }
           <input
             type="text"
             id="trackSearchInput"
-            oninput="searchTrackedOrder()"
-            placeholder="Search Order ID or Mobile Number..."
+            placeholder="Enter exact Order ID or 10-digit Mobile..."
             class="flex-1 px-3.5 py-2.5 rounded-xl bg-cream border border-borderWarm text-xs sm:text-sm focus:outline-none focus:border-terracotta"
           />
           <button
@@ -802,10 +801,17 @@ input, select, textarea { font-size: 16px !important; }
           </div>
           <div>
             <h3 class="font-serif text-xl sm:text-2xl font-bold leading-none">Hastkalaa Owner Dashboard</h3>
-            <p class="text-[11px] text-amber-200/90 mt-1">Manage Orders, Add Item #18+, & Configure Store Rates</p>
+            <p class="text-[11px] text-amber-200/90 mt-1">Live Cloud Orders • Add Item #18+ • Configure Store Rates</p>
           </div>
         </div>
         <div class="flex items-center gap-2">
+          <button
+            type="button"
+            onclick="syncOrdersFromCloud(true)"
+            class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs font-semibold text-white transition cursor-pointer"
+          >
+            ↻ Refresh Orders
+          </button>
           <button
             type="button"
             onclick="lockOwnerPanel()"
@@ -1002,9 +1008,11 @@ input, select, textarea { font-size: 16px !important; }
   </div>
 
   <!-- =========================================================
-       MAIN APPLICATION SCRIPT (100% CLEAN & VALID SYNTAX)
+       MAIN APPLICATION SCRIPT (WITH LIVE FIREBASE CLOUD SYNC)
        ========================================================= -->
   <script>
+    const FIREBASE_DB_URL = "https://hastkalaa-18b10-default-rtdb.firebaseio.com";
+
     const DEFAULT_PRODUCTS = [
       {
         id: 1,
@@ -1213,7 +1221,7 @@ input, select, textarea { font-size: 16px !important; }
       freeShippingThreshold: 999,
       standardShippingCharge: 70,
       expressShippingCharge: 90,
-      qrCodeUrl: "./Qr.jpg",
+      qrCodeUrl: "https://i.ibb.co/cXRDfn2m/IMG-20261130-WA0038.jpg",
     };
 
     let PRODUCTS = [];
@@ -1264,6 +1272,62 @@ input, select, textarea { font-size: 16px !important; }
     let currentModalColor = "";
     let currentModalQty = 1;
     let lastConfirmedOrder = null;
+
+    // =========================================================================
+    // FIREBASE CLOUD SYNC HELPERS (ALL DEVICES -> OWNER DASHBOARD)
+    // =========================================================================
+    async function saveOrderToCloud(orderRecord) {
+      try {
+        await fetch(`${FIREBASE_DB_URL}/orders/${encodeURIComponent(orderRecord.orderId)}.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(orderRecord)
+        });
+      } catch (err) {
+        console.error("Firebase save error:", err);
+      }
+    }
+
+    async function deleteOrderFromCloud(orderId) {
+      try {
+        await fetch(`${FIREBASE_DB_URL}/orders/${encodeURIComponent(orderId)}.json`, {
+          method: "DELETE"
+        });
+      } catch (err) {
+        console.error("Firebase delete error:", err);
+      }
+    }
+
+    async function fetchAllOrdersFromCloud() {
+      try {
+        const res = await fetch(`${FIREBASE_DB_URL}/orders.json`);
+        if (!res.ok) return null;
+        const data = await res.json();
+        if (!data || typeof data !== "object") return [];
+        const cloudList = Object.values(data).filter(Boolean);
+        cloudList.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+        return cloudList;
+      } catch (err) {
+        console.error("Firebase fetch error:", err);
+        return null;
+      }
+    }
+
+    async function syncOrdersFromCloud(notify = false) {
+      const cloudOrders = await fetchAllOrdersFromCloud();
+      if (cloudOrders !== null) {
+        savedOrders = cloudOrders;
+        localStorage.setItem("hastkalaa_orders", JSON.stringify(savedOrders));
+        if (isOwnerUnlocked) {
+          renderOwnerOrders();
+        }
+        if (notify) {
+          showToast(`✅ Synced ${savedOrders.length} order(s) from cloud!`);
+        }
+      } else if (notify) {
+        showToast("⚠️ Could not connect to cloud. Showing cached orders.");
+      }
+    }
 
     document.addEventListener("DOMContentLoaded", () => {
       syncStoreConfigToUI();
@@ -1867,7 +1931,7 @@ input, select, textarea { font-size: 16px !important; }
       }
     }
 
-    function submitOrderAndOpenWhatsApp() {
+    async function submitOrderAndOpenWhatsApp() {
       const name = document.getElementById("custName").value.trim();
       const phone = document.getElementById("custPhone").value.trim();
       const address = document.getElementById("custAddress").value.trim();
@@ -1884,6 +1948,10 @@ input, select, textarea { font-size: 16px !important; }
         return;
       }
 
+      const placeBtn = document.getElementById("placeOrderBtn");
+      placeBtn.disabled = true;
+      placeBtn.textContent = "Saving Order...";
+
       const { subtotal, isFreeShipping, shipping, grandTotal } = calculateTotals();
       const randomDigits = Math.floor(1000 + Math.random() * 9000);
       const orderId = `HK-2026-${randomDigits}`;
@@ -1897,6 +1965,7 @@ input, select, textarea { font-size: 16px !important; }
 
       const orderRecord = {
         orderId,
+        timestamp: Date.now(),
         createdAt,
         customer: { name, phone, address, city, pincode },
         items: [...cart],
@@ -1904,11 +1973,15 @@ input, select, textarea { font-size: 16px !important; }
         shipping,
         grandTotal,
         upiTxnId: txnId,
-        statusStep: 1
+        statusStep: 1,
+        ownerNote: ""
       };
 
+      // Save locally + sync to Firebase cloud so Owner sees it from any phone
       savedOrders.unshift(orderRecord);
       localStorage.setItem("hastkalaa_orders", JSON.stringify(savedOrders));
+      await saveOrderToCloud(orderRecord);
+
       lastConfirmedOrder = orderRecord;
 
       const itemLines = orderRecord.items
@@ -1951,6 +2024,9 @@ _(Attaching payment screenshot below)_`;
       saveCart();
       updateCartBadge();
 
+      placeBtn.disabled = false;
+      placeBtn.textContent = "Confirm & Send on WhatsApp 💬";
+
       showCartStep("success");
       window.open(waUrl, "_blank", "noopener,noreferrer");
     }
@@ -1967,14 +2043,20 @@ _(Attaching payment screenshot below)_`;
     }
 
     // =========================================================================
-    // ORDER TRACKING MODAL
+    // ORDER TRACKING MODAL (CUSTOMER SEARCH BY EXACT ORDER ID OR PHONE)
     // =========================================================================
     function openTrackModal() {
       const modal = document.getElementById("trackModal");
       modal.classList.remove("hidden");
       modal.classList.add("flex");
       document.getElementById("trackSearchInput").value = "";
-      renderTrackedOrders(savedOrders);
+      document.getElementById("trackResultContainer").innerHTML = `
+        <div class="p-5 rounded-2xl bg-cream border border-borderWarm text-center">
+          <p class="text-xs sm:text-sm font-semibold text-espresso">
+            Enter your Order ID (e.g., <strong>HK-2026-1234</strong>) or 10-digit Mobile Number above to view live order progress.
+          </p>
+        </div>
+      `;
     }
 
     function closeTrackModal() {
@@ -1983,18 +2065,34 @@ _(Attaching payment screenshot below)_`;
       modal.classList.remove("flex");
     }
 
-    function searchTrackedOrder() {
-      const query = document.getElementById("trackSearchInput").value.trim().toLowerCase();
+    async function searchTrackedOrder() {
+      const rawQuery = document.getElementById("trackSearchInput").value.trim();
+      const query = rawQuery.toLowerCase();
+      const container = document.getElementById("trackResultContainer");
+
       if (!query) {
-        renderTrackedOrders(savedOrders);
+        showToast("⚠️ Please enter your Order ID or Mobile Number.");
         return;
       }
-      const matches = savedOrders.filter(
-        (o) =>
-          o.orderId.toLowerCase().includes(query) ||
-          o.customer.phone.includes(query)
-      );
-      renderTrackedOrders(matches, query);
+
+      container.innerHTML = `
+        <div class="p-6 rounded-2xl bg-cream border border-borderWarm text-center text-xs font-semibold text-cocoa">
+          Checking live order status...
+        </div>
+      `;
+
+      const cloudOrders = await fetchAllOrdersFromCloud();
+      const pool = cloudOrders !== null ? cloudOrders : savedOrders;
+
+      const cleanDigits = query.replace(/\D/g, "");
+      const matches = pool.filter((o) => {
+        const idMatch = (o.orderId || "").toLowerCase() === query;
+        const phoneDigits = ((o.customer && o.customer.phone) || "").replace(/\D/g, "");
+        const phoneMatch = cleanDigits.length >= 10 && phoneDigits.endsWith(cleanDigits.slice(-10));
+        return idMatch || phoneMatch;
+      });
+
+      renderTrackedOrders(matches, rawQuery);
     }
 
     function renderTrackedOrders(ordersList, query = "") {
@@ -2004,14 +2102,14 @@ _(Attaching payment screenshot below)_`;
         container.innerHTML = `
           <div class="p-6 rounded-2xl bg-cream border border-borderWarm text-center">
             <p class="text-sm font-bold text-espresso">
-              ${query ? `No local order found for "${query}"` : "No orders placed on this device yet"}
+              No order found for "${query}"
             </p>
             <p class="text-xs text-cocoa mt-1.5 leading-relaxed">
-              Placed an order on WhatsApp or Instagram? Tap below to ask Hastkalaa directly for live tracking!
+              Please check your Order ID or tap below to ask Hastkalaa directly on WhatsApp!
             </p>
             <a
               href="https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
-                `Hi Hastkalaa! I want to check the status of my order${query ? ` (${query})` : ""}.`
+                `Hi Hastkalaa! I want to check the status of my order (${query}).`
               )}"
               target="_blank"
               rel="noopener noreferrer"
@@ -2070,7 +2168,7 @@ _(Attaching payment screenshot below)_`;
             }
 
             <div class="text-xs text-cocoa bg-white p-2.5 rounded-xl border border-borderWarm">
-              <strong>Items:</strong> ${order.items.map((i) => `${i.name} (${i.color} ×${i.qty})`).join(", ")}
+              <strong>Items:</strong> ${(order.items || []).map((i) => `${i.name} (${i.color} ×${i.qty})`).join(", ")}
             </div>
           </div>
         `
@@ -2079,7 +2177,7 @@ _(Attaching payment screenshot below)_`;
     }
 
     // =========================================================================
-    // OWNER ADMIN PANEL (PASSWORD: 6817)
+    // OWNER ADMIN PANEL (PASSWORD: 6817 — FETCHES ALL CLOUD ORDERS)
     // =========================================================================
     function openOwnerAuthModal() {
       if (isOwnerUnlocked) {
@@ -2100,14 +2198,15 @@ _(Attaching payment screenshot below)_`;
       modal.classList.remove("flex");
     }
 
-    function verifyOwnerPin(event) {
+    async function verifyOwnerPin(event) {
       event.preventDefault();
       const enteredPin = document.getElementById("ownerPinInput").value.trim();
       if (enteredPin === OWNER_PIN) {
         isOwnerUnlocked = true;
         closeOwnerAuthModal();
         openOwnerDashboard();
-        showToast("🔓 Welcome Owner! Admin Panel Unlocked.");
+        showToast("🔓 Welcome Owner! Syncing all orders...");
+        await syncOrdersFromCloud(false);
       } else {
         document.getElementById("ownerPinError").classList.remove("hidden");
         document.getElementById("ownerPinInput").value = "";
@@ -2155,11 +2254,13 @@ _(Attaching payment screenshot below)_`;
     }
 
     function renderOwnerOrders() {
+      if (!isOwnerUnlocked) return;
+
       document.getElementById("ownerOrderCountBadge").textContent = savedOrders.length;
       document.getElementById("statTotalOrders").textContent = savedOrders.length;
 
-      const pendingCount = savedOrders.filter((o) => o.statusStep < 4).length;
-      const deliveredCount = savedOrders.filter((o) => o.statusStep === 4).length;
+      const pendingCount = savedOrders.filter((o) => Number(o.statusStep) < 4).length;
+      const deliveredCount = savedOrders.filter((o) => Number(o.statusStep) === 4).length;
       const totalRevenue = savedOrders.reduce((sum, o) => sum + Number(o.grandTotal || 0), 0);
 
       document.getElementById("statPendingOrders").textContent = pendingCount;
@@ -2171,7 +2272,7 @@ _(Attaching payment screenshot below)_`;
         listContainer.innerHTML = `
           <div class="p-8 rounded-2xl bg-white border border-borderWarm text-center">
             <p class="text-base font-bold text-espresso">No Orders Yet</p>
-            <p class="text-xs text-cocoa mt-1">Customer orders placed through checkout will automatically appear here.</p>
+            <p class="text-xs text-cocoa mt-1">Customer orders placed from any phone will automatically appear here.</p>
           </div>
         `;
         return;
@@ -2206,7 +2307,7 @@ _(Attaching payment screenshot below)_`;
               </div>
               <div class="p-3 rounded-xl bg-cream border border-borderWarm space-y-1">
                 <p class="font-bold text-espresso">🧶 Ordered Items:</p>
-                ${order.items
+                ${(order.items || [])
                   .map(
                     (i) =>
                       `<p class="text-cocoa">• #${i.id} ${i.name} — <strong>${i.color}</strong> × ${i.qty} (₹${i.price * i.qty})${
@@ -2256,26 +2357,29 @@ _(Attaching payment screenshot below)_`;
         .join("");
     }
 
-    function updateOwnerOrderStatus(index, newStep) {
+    async function updateOwnerOrderStatus(index, newStep) {
       savedOrders[index].statusStep = Number(newStep);
       localStorage.setItem("hastkalaa_orders", JSON.stringify(savedOrders));
       renderOwnerOrders();
-      showToast(`Updated ${savedOrders[index].orderId} status!`);
+      await saveOrderToCloud(savedOrders[index]);
+      showToast(`✅ Updated ${savedOrders[index].orderId} status!`);
     }
 
-    function saveOwnerOrderNote(index) {
+    async function saveOwnerOrderNote(index) {
       const noteVal = document.getElementById(`ownerNoteInput_${index}`).value.trim();
       savedOrders[index].ownerNote = noteVal;
       localStorage.setItem("hastkalaa_orders", JSON.stringify(savedOrders));
-      showToast(`Saved tracking update for ${savedOrders[index].orderId}!`);
+      await saveOrderToCloud(savedOrders[index]);
+      showToast(`✅ Saved tracking update for ${savedOrders[index].orderId}!`);
     }
 
-    function deleteOwnerOrder(index) {
+    async function deleteOwnerOrder(index) {
       const removedId = savedOrders[index].orderId;
       savedOrders.splice(index, 1);
       localStorage.setItem("hastkalaa_orders", JSON.stringify(savedOrders));
       renderOwnerOrders();
-      showToast(`Removed order ${removedId}`);
+      await deleteOrderFromCloud(removedId);
+      showToast(`🗑️ Removed order ${removedId}`);
     }
 
     function renderOwnerCatalog() {
